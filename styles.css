@@ -605,3 +605,13 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 
 /* Stage 2 — keep compact hero metadata readable in both themes. */
 .hero-side{color:var(--grey)}
+
+
+/* Phase 2 final polish — reveal animations must never hide content without JavaScript. */
+.reveal{opacity:1;transform:none;filter:none;will-change:auto}
+.has-js .reveal{will-change:opacity,transform}
+.has-js .reveal:not(.visible){opacity:0;transform:translateY(28px);filter:blur(3px)}
+.has-js .reveal.visible{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.has-js .reveal:not(.visible),.has-js .reveal.visible{opacity:1;transform:none;filter:none;will-change:auto}
+}
