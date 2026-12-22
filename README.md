@@ -18,6 +18,7 @@ A lightweight, static personal portfolio built with **HTML, CSS, and vanilla Jav
 ```text
 Ik/
 ├── index.html          # Main portfolio page and project cards
+├── tokens.css          # Shared design tokens used by all pages
 ├── styles.css          # Main page styles, responsive rules, and theme styles
 ├── script.js           # Navigation, project discovery, scroll, and contact behavior
 ├── theme.js            # Shared light/dark theme controller
@@ -35,7 +36,7 @@ This is the **current** repository layout. Further modularization may be introdu
 ## Pages and runtime
 
 ### Main portfolio
-- `index.html` loads `styles.css`, then the shared theme controller and main interaction script.
+- `index.html` loads `tokens.css` before `styles.css`, then the shared theme controller and main interaction script.
 - Project cards link to the relevant external project/repository and to an internal case study.
 - Search, category filters, and sorting operate on the project cards already present in the page.
 
@@ -46,7 +47,7 @@ This is the **current** repository layout. Further modularization may be introdu
 - Keep the data script before the rendering script in the HTML document.
 
 ### CV
-- `cv.html` is a standalone, print-ready page.
+- `cv.html` is a standalone, print-ready page and loads the shared design tokens before `cv.css`.
 - Use the browser's **Print / Save as PDF** action to create a PDF.
 - Print styles are defined in `cv.css`.
 
