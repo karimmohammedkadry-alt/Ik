@@ -78,6 +78,7 @@ if(galleryItems.length){
   expandButton.disabled=false;
   galleryThumbs.querySelectorAll("button").forEach((other)=>other.setAttribute("aria-pressed",String(other===button)));
   galleryStage.onerror=()=>{
+   if(galleryStage.src!==item.src)return;
    failedGallerySources.add(item.src);
    if(button)button.hidden=true;
    const next=galleryItems.find((candidate)=>!failedGallerySources.has(candidate.src));
@@ -101,10 +102,7 @@ if(galleryItems.length){
   label.textContent=item.label;
   button.append(thumb,label);
   button.addEventListener("click",()=>selectGalleryItem(item,index));
-  thumb.addEventListener("error",()=>{
-   button.hidden=true;
-   failedGallerySources.add(item.src);
-  });
+  thumb.addEventListener("error",()=>{button.hidden=true;});
   galleryButtons.set(item.src,button);
   galleryThumbs.append(button);
  });
