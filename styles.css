@@ -547,3 +547,32 @@ html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
   .portrait-frame{width:min(420px,78%);height:430px}
   .hero-side{right:3%;top:42%}
 }
+
+
+/* Stage 2 — refined compact navigation: a real touch target and clear open-state feedback. */
+.menu-toggle{
+  min-width:44px;
+  min-height:44px;
+  align-items:center;
+  justify-content:center;
+  border-radius:2px;
+  transition:background var(--motion-fast) var(--ease-standard);
+}
+.menu-toggle:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.menu-toggle i{
+  display:block;
+  transform-origin:center;
+  transition:transform var(--motion-base) var(--ease-editorial),opacity var(--motion-fast) var(--ease-standard);
+}
+.menu-toggle[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+@keyframes nav-panel-enter{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:820px){
+  .nav.open{animation:nav-panel-enter var(--motion-base) var(--ease-editorial) both}
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-toggle,.menu-toggle i,.nav.open{animation:none!important;transition:none!important}
+}
