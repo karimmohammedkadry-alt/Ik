@@ -21,7 +21,7 @@ const projectCards=[...document.querySelectorAll(".project[data-category]")];
 const originalOrder=new Map(projectCards.map((card,index)=>[card,index]));
 let activeFilter="all";
 let emptyState=null;
-const normalizeSearch=value=>value.toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim();
+const normalizeSearch=value=>value.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 const updateProjects=()=>{
  const query=normalizeSearch(projectSearch?.value||"");
  const visible=projectCards.filter(card=>{
