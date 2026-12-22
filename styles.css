@@ -529,3 +529,21 @@ html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
  .contact-links a:hover{padding-left:0}
  .contact-links a:hover>span{transform:none}
 }
+
+
+/* Stage 2 — final tablet composition: keep hero copy and artwork from competing for width. */
+@media (min-width:651px) and (max-width:760px){
+  .hero{
+    grid-template-columns:1fr;
+    gap:34px;
+    min-height:auto;
+    padding-top:76px;
+    padding-bottom:64px;
+  }
+  .hero-copy{max-width:680px}
+  .hero h1{font-size:clamp(68px,10vw,88px);max-width:680px}
+  .hero-intro{max-width:620px}
+  .hero-visual{width:100%;min-height:470px}
+  .portrait-frame{width:min(420px,78%);height:430px}
+  .hero-side{right:3%;top:42%}
+}
