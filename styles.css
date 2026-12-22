@@ -532,7 +532,7 @@ html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
 
 
 /* Stage 2 — final tablet composition: keep hero copy and artwork from competing for width. */
-@media (min-width:651px) and (max-width:760px){
+@media (min-width:651px) and (max-width:820px){
   .hero{
     grid-template-columns:1fr;
     gap:34px;
