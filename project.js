@@ -43,8 +43,6 @@ const markImageAvailable=()=>{image.hidden=false;imageFrame.classList.remove("im
 document.querySelector("#preview-dialog-close").addEventListener("click",closePreview);
 previewDialog.addEventListener("click",(event)=>{if(event.target===previewDialog)closePreview();});
 expandButton.addEventListener("click",()=>{if(!expandButton.disabled)previewDialog.showModal();});
-image.addEventListener("error",markImageUnavailable,{once:true});
-image.addEventListener("load",markImageAvailable,{once:true});
 image.alt=p.name+" project preview";
 let currentPreviewSrc=p.image;
 image.addEventListener("error",()=>{
