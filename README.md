@@ -26,6 +26,7 @@ Ik/
 ├── hero-interaction.js
 ├── scroll.js
 ├── project-filters.js
+├── skills-explorer.js
 ├── project-quick-view.js
 ├── contact.js
 ├── project.html
@@ -52,11 +53,12 @@ Deferred scripts load in this order:
 4. `hero-interaction.js` — optional pointer-driven depth on the hero artwork; disabled for touch and reduced-motion users.
 5. `scroll.js` — scroll progress, active section, and footer year.
 6. `project-filters.js` — search, category filtering, sorting, and empty state.
-7. `project-quick-view.js` — accessible quick-view dialogs and technology-based discovery.
-8. `contact.js` — form validation and local email composition.
+7. `skills-explorer.js` — interactive skill tags that filter the project collection.
+8. `project-quick-view.js` — accessible quick-view dialogs and technology-based discovery.
+9. `contact.js` — form validation and local email composition.
 
 ### Project case studies
-`project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state.
+`project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides interactive skill-to-project links, quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state.
 
 ### CV
 `cv.html` is a standalone print-ready page. Use the browser's **Print / Save as PDF** action to create a PDF. Print styles live in `cv.css`.
