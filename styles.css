@@ -641,3 +641,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 :root[data-theme="dark"] .quick-dialog-facts article{background:#222a36}
 @media(max-width:600px){.quick-dialog-facts{grid-template-columns:1fr}.quick-dialog-head{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){.project-quick-view{transition:none}}
+
+
+/* Stage 3 — technology tags in quick view are actionable discovery filters. */
+.quick-dialog-tag-filter{padding:7px 9px;border:1px solid var(--line);background:transparent;color:inherit;font:600 10px var(--body);cursor:pointer}
+.quick-dialog-tag-filter:hover,.quick-dialog-tag-filter:focus-visible{border-color:var(--blue);color:var(--blue)}
+.quick-dialog-tag-filter:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
