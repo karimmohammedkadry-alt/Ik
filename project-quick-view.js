@@ -50,7 +50,7 @@
     addFact("BACKEND / DATA",project.backend);
     addFact("PROJECT STATUS",project.status);
     tags.replaceChildren();
-    [...(project.languages||[]),...(project.frameworks||[])].filter((item,index,list)=>item&&list.indexOf(item)===index).slice(0,12).forEach(item=>{
+    [...(project.languages||[]),...(project.frameworks||[])].filter((item,index,list)=>item&&!/^(not verified|not documented|source repository needed)$/i.test(String(item).trim())&&list.indexOf(item)===index).slice(0,12).forEach(item=>{
       const tag=document.createElement("button");
       tag.type="button";
       tag.className="quick-dialog-tag-filter";
