@@ -65,7 +65,7 @@
       link.textContent=label+" ↗";
       actions.append(link);
     };
-    makeLink("Open project",project.live);
+    makeLink(project.live&&new URL(project.live).hostname==="github.com"?"Open source repository":"Open live project",project.live);
     if(project.repo&&project.repo!==project.live)makeLink("Source code",project.repo);
     dialog.showModal();
   };
