@@ -87,3 +87,22 @@ if("IntersectionObserver"in window&&pageSections.length){
   },{rootMargin:"-25% 0px -60% 0px",threshold:0});
   pageSections.forEach(section=>activeSectionObserver.observe(section));
 }
+
+/* Contact form: compose an email locally; no backend or message storage. */
+const contactForm=document.querySelector("#contact-form");
+if(contactForm){
+ contactForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!contactForm.reportValidity())return;
+  const values=new FormData(contactForm);
+  const name=String(values.get("name")||"").trim();
+  const email=String(values.get("email")||"").trim();
+  const topic=String(values.get("topic")||"").trim();
+  const message=String(values.get("message")||"").trim();
+  const subject=encodeURIComponent("Portfolio enquiry — "+topic);
+  const body=encodeURIComponent("Hello Karim,\n\n"+message+"\n\nFrom: "+name+"\nReply email: "+email+"\nTopic: "+topic);
+  const note=document.querySelector("#contact-form-note");
+  if(note)note.textContent="Your email app should open with the message prepared. Review it and press Send there.";
+  window.location.href="mailto:karimmohammedkadry@gmail.com?subject="+subject+"&body="+body;
+ });
+}
