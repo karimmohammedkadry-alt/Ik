@@ -11,6 +11,15 @@
   const originalOrder = new Map(projectCards.map((card, index) => [card, index]));
   let activeFilter = "all";
   let emptyState = null;
+  const urlParams = new URLSearchParams(location.search);
+  const requestedFilter = urlParams.get("category");
+  if (requestedFilter && filterButtons.some((button) => button.dataset.filter === requestedFilter)) {
+    activeFilter = requestedFilter;
+  }
+  if (projectSearch) projectSearch.value = urlParams.get("q") || "";
+  if (projectSort && ["featured", "az", "za"].includes(urlParams.get("sort"))) {
+    projectSort.value = urlParams.get("sort");
+  }
 
   const normalizeSearch = (value) =>
     String(value)
@@ -65,6 +74,14 @@
     });
 
     const sort = projectSort?.value || "featured";
+    const shareableUrl = new URL(location.href);
+    if (query) shareableUrl.searchParams.set("q", projectSearch.value.trim());
+    else shareableUrl.searchParams.delete("q");
+    if (activeFilter !== "all") shareableUrl.searchParams.set("category", activeFilter);
+    else shareableUrl.searchParams.delete("category");
+    if (sort !== "featured") shareableUrl.searchParams.set("sort", sort);
+    else shareableUrl.searchParams.delete("sort");
+    history.replaceState(null, "", shareableUrl);
     const orderedCards = [...projectCards].sort((a, b) => {
       const nameA = a.querySelector("h3")?.textContent.trim() || "";
       const nameB = b.querySelector("h3")?.textContent.trim() || "";
