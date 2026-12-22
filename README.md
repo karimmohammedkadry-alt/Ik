@@ -26,10 +26,12 @@ Ik/
 ├── hero-interaction.js
 ├── scroll.js
 ├── project-filters.js
+├── project-quick-view.js
 ├── contact.js
 ├── project.html
 ├── project.css
 ├── project-data.js
+├── project-gallery-data.js
 ├── project.js
 ├── cv.html
 ├── cv.css
@@ -50,10 +52,11 @@ Deferred scripts load in this order:
 4. `hero-interaction.js` — optional pointer-driven depth on the hero artwork; disabled for touch and reduced-motion users.
 5. `scroll.js` — scroll progress, active section, and footer year.
 6. `project-filters.js` — search, category filtering, sorting, and empty state.
-7. `contact.js` — form validation and local email composition.
+7. `project-quick-view.js` — accessible quick-view dialogs and technology-based discovery.
+8. `contact.js` — form validation and local email composition.
 
 ### Project case studies
-`project.html` loads shared page modules first, then `project-data.js`, followed by `project.js`. The data file exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the renderer consumes those registries.
+`project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state.
 
 ### CV
 `cv.html` is a standalone print-ready page. Use the browser's **Print / Save as PDF** action to create a PDF. Print styles live in `cv.css`.
@@ -81,7 +84,8 @@ A local HTTP server is recommended for consistent browser behavior.
 - Athar's technical stack remains unverified until its source implementation is identified.
 - Several project preview images rely on external preview services and may fail independently of this repository.
 - The contact form uses `mailto:`; it is not a backend form and does not send or store messages itself.
-- The AI assistant and embedded live project demos are planned features, not current functionality.
+- The embedded live project preview is available on eligible HTTPS project pages and loads only after a visitor clicks; some hosts may block iframe embedding. The AI assistant is not implemented.
+- Source-backed image galleries are available for Flora Fashion, Velora, WATER, Arkan Real Estate, Roua, and Doco. Original image files were not found in the checked repositories for CODEX App Store, ShopFlow, and LUMORA; the Athar repository could not be located. Those projects must not be filled with invented screenshots.
 
 ## Maintenance checklist
 
