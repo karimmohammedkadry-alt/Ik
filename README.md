@@ -46,7 +46,7 @@ The main page loads styles in this order: `tokens.css`, then `styles.css`.
 Deferred scripts load in this order:
 1. `theme.js` — shared light/dark theme.
 2. `navigation.js` — accessible responsive navigation.
-3. `page-effects.js` — loader, reveal-on-scroll, and image states.
+3. `page-effects.js` — branded skeleton loading screen lifecycle, reveal-on-scroll, and image states.
 4. `hero-interaction.js` — optional pointer-driven depth on the hero artwork; disabled for touch and reduced-motion users.
 5. `scroll.js` — scroll progress, active section, and footer year.
 6. `project-filters.js` — search, category filtering, sorting, and empty state.
