@@ -60,6 +60,32 @@ const galleryCaption=document.querySelector("#case-gallery-caption");
 const galleryThumbs=document.querySelector("#case-gallery-thumbs");
 if(galleryItems.length){
  gallerySection.hidden=false;
+ const failedGallerySources=new Set();
+ const galleryButtons=new Map();
+ const selectGalleryItem=(item,index)=>{
+  if(failedGallerySources.has(item.src))return;
+  const button=galleryButtons.get(item.src);
+  currentPreviewSrc=item.src;
+  image.src=item.src;
+  image.alt=p.name+" — "+item.label;
+  galleryStage.alt=p.name+" — "+item.label;
+  galleryCaption.textContent=item.label;
+  dialogImage.src=item.src;
+  dialogImage.alt=p.name+" — "+item.label;
+  imageFrame.classList.remove("image-unavailable");
+  image.hidden=false;
+  imageLabel.textContent="SELECTED PROJECT ASSET";
+  expandButton.disabled=false;
+  galleryThumbs.querySelectorAll("button").forEach((other)=>other.setAttribute("aria-pressed",String(other===button)));
+  galleryStage.onerror=()=>{
+   failedGallerySources.add(item.src);
+   if(button)button.hidden=true;
+   const next=galleryItems.find((candidate)=>!failedGallerySources.has(candidate.src));
+   if(next)selectGalleryItem(next,galleryItems.indexOf(next));
+   else gallerySection.hidden=true;
+  };
+  galleryStage.src=item.src;
+ };
  galleryItems.forEach((item,index)=>{
   const button=document.createElement("button");
   button.type="button";
@@ -74,29 +100,15 @@ if(galleryItems.length){
   const label=document.createElement("span");
   label.textContent=item.label;
   button.append(thumb,label);
-  button.addEventListener("click",()=>{
-   currentPreviewSrc=item.src;
-   image.src=item.src;
-   image.alt=p.name+" — "+item.label;
-   galleryStage.src=item.src;
-   galleryStage.alt=p.name+" — "+item.label;
-   galleryCaption.textContent=item.label;
-   dialogImage.src=item.src;
-   dialogImage.alt=p.name+" — "+item.label;
-   imageFrame.classList.remove("image-unavailable");
-   image.hidden=false;
-   imageLabel.textContent="SELECTED PROJECT ASSET";
-   expandButton.disabled=false;
-   galleryThumbs.querySelectorAll("button").forEach((other)=>other.setAttribute("aria-pressed",String(other===button)));
+  button.addEventListener("click",()=>selectGalleryItem(item,index));
+  thumb.addEventListener("error",()=>{
+   button.hidden=true;
+   failedGallerySources.add(item.src);
   });
-  thumb.addEventListener("error",()=>{button.hidden=true;});
+  galleryButtons.set(item.src,button);
   galleryThumbs.append(button);
  });
- const first=galleryItems[0];
- galleryStage.src=first.src;
- galleryStage.alt=p.name+" — "+first.label;
- galleryCaption.textContent=first.label;
- galleryStage.addEventListener("error",()=>{gallerySection.hidden=true;},{once:true});
+ selectGalleryItem(galleryItems[0],0);
 }
 for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
 const features=document.querySelector("#case-features");(p.features||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;features.append(li)});
