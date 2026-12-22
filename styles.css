@@ -123,3 +123,37 @@
 :root[data-theme="dark"] .case-pagination a{border-color:var(--line)}
 :root[data-theme="dark"] .case-pagination strong{color:var(--ink)}
 :root[data-theme="dark"] .back-link{color:#9db4ff}
+
+
+/* Maximum upgrade — editorial hero art direction */
+.portrait-frame{isolation:isolate;transform:rotate(1.2deg);transition:transform .8s cubic-bezier(.16,1,.3,1),box-shadow .8s cubic-bezier(.16,1,.3,1)}
+.hero-visual:hover .portrait-frame{transform:rotate(0) translateY(-7px);box-shadow:28px 30px 0 #245bff}
+.portrait-placeholder{isolation:isolate;background:linear-gradient(135deg,#edf1fa 0%,#dce5f8 52%,#f8f9fc 100%)}
+.hero-art-grid{position:absolute;inset:0;background-image:linear-gradient(#245bff13 1px,transparent 1px),linear-gradient(90deg,#245bff13 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,#000 15%,transparent 88%);pointer-events:none}
+.hero-art-index{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;color:#66728a;font:700 8px var(--display);letter-spacing:1.4px}
+.hero-code-card{position:absolute;z-index:2;top:24%;left:8%;width:66%;padding:0 17px 17px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 18px 50px #1b2e5a20;backdrop-filter:blur(12px);transform:rotate(-5deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.hero-visual:hover .hero-code-card{transform:translate(5px,-5px) rotate(-2deg)}
+.hero-code-top{height:38px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #e6eaf2;margin-bottom:12px}
+.hero-code-top i{width:6px;height:6px;border-radius:50%;background:#b8c4d9}
+.hero-code-top span{margin-left:auto;color:#77839a;font:700 8px var(--display);letter-spacing:1.5px}
+.hero-code-lines{display:grid;gap:7px;font:600 clamp(9px,1vw,12px)/1.3 var(--display);color:#202b42}
+.hero-code-lines span{white-space:pre}
+.hero-code-lines b{display:inline-block;width:23px;color:#9aa5b7;font-size:9px;font-weight:500}
+.hero-code-lines em{color:#245bff;font-style:normal}
+.code-punctuation{color:#8795ae}
+.portrait-k{position:relative;z-index:1;margin-top:100px;font-size:clamp(130px,14vw,180px);text-shadow:0 8px 30px #1113180d}
+.portrait-caption{z-index:3}
+.hero-art-stamp{position:absolute;z-index:3;right:17px;bottom:78px;padding:10px 12px;background:#245bff;color:#fff;font:700 8px/1.5 var(--display);letter-spacing:1.2px;transform:rotate(5deg);box-shadow:0 8px 20px #245bff35}
+.portrait-orbit{animation:hero-orbit-pulse 3.8s ease-in-out infinite}
+@keyframes hero-orbit-pulse{0%,100%{transform:scale(.9);box-shadow:0 0 0 10px #245bff18,0 0 0 20px #245bff08}50%{transform:scale(1.12);box-shadow:0 0 0 15px #245bff20,0 0 0 29px #245bff0a}}
+:root[data-theme="dark"] .portrait-placeholder{background:linear-gradient(135deg,#202a3b 0%,#26334b 52%,#171d29 100%)}
+:root[data-theme="dark"] .hero-art-grid{background-image:linear-gradient(#8aa7ff18 1px,transparent 1px),linear-gradient(90deg,#8aa7ff18 1px,transparent 1px)}
+:root[data-theme="dark"] .hero-art-index{color:#b7c4df}
+:root[data-theme="dark"] .hero-code-card{background:rgba(20,26,37,.94);border-color:#39465c;box-shadow:0 18px 50px #0005}
+:root[data-theme="dark"] .hero-code-top{border-color:#39465c}
+:root[data-theme="dark"] .hero-code-top span,:root[data-theme="dark"] .hero-code-lines{color:#e4eaf5}
+:root[data-theme="dark"] .hero-code-lines em{color:#8eabff}
+:root[data-theme="dark"] .hero-code-lines b{color:#8795ae}
+@media(max-width:900px){.hero-visual{min-height:470px}.portrait-frame{height:430px;width:min(370px,90%)}.hero-code-card{top:23%;width:72%}.portrait-k{margin-top:85px}}
+@media(max-width:650px){.hero-visual{min-height:390px;margin-top:10px}.portrait-frame{height:350px;width:min(310px,82%);padding:12px;box-shadow:14px 16px 0 #245bff}.hero-code-card{top:25%;left:7%;width:73%;padding:0 11px 12px}.hero-code-top{height:30px}.hero-code-lines{gap:5px;font-size:9px}.portrait-k{font-size:125px;margin-top:70px;letter-spacing:-18px}.hero-art-stamp{right:10px;bottom:60px;font-size:7px}.hero-art-index{top:14px;left:14px;right:14px;font-size:7px}.frame-note{padding:9px 11px;font-size:8px}.note-top{right:-12px}.note-bottom{left:-12px}}
+@media(prefers-reduced-motion:reduce){.portrait-frame,.hero-code-card,.portrait-orbit{animation:none!important;transition:none!important}.hero-visual:hover .portrait-frame,.hero-visual:hover .hero-code-card{transform:none}}
