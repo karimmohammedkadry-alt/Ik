@@ -8,10 +8,19 @@ if(!p){document.querySelector("#case-title").textContent="Project not found";doc
 document.title=p.name+" — Case Study | Karim Mohammed";
 document.querySelector('meta[name="description"]').content=p.summary;
 document.querySelector("#case-kicker").textContent="CASE STUDY / "+p.type.toUpperCase();
-document.querySelector("#case-title").innerHTML=p.name.replace(/&/g,"&amp;")+"<span class='blue'>.</span>";
+const caseTitle=document.querySelector("#case-title");caseTitle.replaceChildren(document.createTextNode(p.name));const titleDot=document.createElement("span");titleDot.className="blue";titleDot.textContent=".";caseTitle.append(titleDot);
 for(const [id,key] of [["case-summary","summary"],["case-overview","overview"],["case-purpose","purpose"],["case-type","type"],["case-frontend","frontend"],["case-backend","backend"],["case-status","status"],["case-notes","notes"]])document.getElementById(id).textContent=p[key]||"Not documented";
 document.querySelector("#case-live").href=p.live;document.querySelector("#case-repo").hidden=!p.repo;if(p.repo)document.querySelector("#case-repo").href=p.repo;
-const image=document.querySelector("#case-image");image.src=p.image;image.alt=p.name+" project preview";
+const image=document.querySelector("#case-image");
+const imageFrame=image.closest(".case-cover");
+const imageLabel=document.querySelector("#case-image-label");
+const markImageUnavailable=()=>{image.hidden=true;imageFrame.classList.add("image-unavailable");imageLabel.textContent="PREVIEW UNAVAILABLE";};
+const markImageAvailable=()=>{image.hidden=false;imageFrame.classList.remove("image-unavailable");imageLabel.textContent="PROJECT PREVIEW";};
+image.addEventListener("error",markImageUnavailable,{once:true});
+image.addEventListener("load",markImageAvailable,{once:true});
+image.alt=p.name+" project preview";
+image.src=p.image;
+if(image.complete){if(image.naturalWidth>0)markImageAvailable();else markImageUnavailable();}
 for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
 const features=document.querySelector("#case-features");(p.features||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;features.append(li)});
 }
