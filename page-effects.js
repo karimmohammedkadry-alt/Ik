@@ -54,7 +54,10 @@
 
   const projectImages = document.querySelectorAll(".project-image img");
   const prepareImage = (image) => {
-    const markLoaded = () => image.classList.add("is-loaded");
+    const markLoaded = () => {
+      image.classList.add("is-loaded");
+      image.closest(".project-image")?.classList.add("has-image-loaded");
+    };
     const markFailed = () => {
       image.classList.add("image-failed");
       const frame = image.closest(".project-image");
