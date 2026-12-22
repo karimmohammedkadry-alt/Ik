@@ -28,7 +28,7 @@ Browser
 |---|---|
 | `index.html` | Main page structure, content, project cards, CV and contact sections |\n| `tokens.css` | Shared color and typography tokens loaded before page-specific styles |
 | `styles.css` | Main-page visual system, component styling, responsive behavior, dark theme, and motion preferences |
-| `script.js` | Main-page interactions such as mobile navigation, project search/filter/sort, scroll effects, and email preparation |
+| `script.js` | Shared navigation, loader, reveal effects, image loading, active-section state, and scroll progress |\n| `project-filters.js` | Project search, category filtering, sorting, result count, and empty state |\n| `contact.js` | Contact form validation and local `mailto:` composition |
 | `theme.js` | Shared theme initialization, persistence, and toggle state |
 | `project.html` | Shared case-study document shell |
 | `project.css` | Case-study layout, typography, responsive behavior, and theme presentation |
@@ -69,7 +69,7 @@ When adding a project:
 ## 4. Runtime and state
 
 - Theme preference: stored under the `karim-portfolio-theme` localStorage key; system preference is used when there is no saved choice.
-- Project discovery: filtering and sorting are client-side and operate on the rendered cards.
+- Project discovery: `project-filters.js` handles filtering and sorting client-side over the rendered cards.\n- Contact: `contact.js` validates the form and prepares a `mailto:` URL; it does not send or store messages.
 - Contact: browser-native validation is used; submission prepares a `mailto:` URL. No message database or server endpoint is configured.
 - Case-study selection: the `id` query parameter selects the project registry entry.
 - Project images: some image URLs depend on third-party preview services and are not guaranteed to be available.
