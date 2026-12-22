@@ -647,3 +647,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 .quick-dialog-tag-filter{padding:7px 9px;border:1px solid var(--line);background:transparent;color:inherit;font:600 10px var(--body);cursor:pointer}
 .quick-dialog-tag-filter:hover,.quick-dialog-tag-filter:focus-visible{border-color:var(--blue);color:var(--blue)}
 .quick-dialog-tag-filter:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+
+/* Stage 3 — skill-to-project discovery links. */
+.skill-project-links{margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
+.skill-project-links>span{display:block;margin-bottom:10px;color:var(--grey);font:700 9px var(--display);letter-spacing:.11em}
+.skill-project-tags{display:flex;flex-wrap:wrap;gap:7px}
+.skill-project-tag{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 10px;font:600 10px var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.skill-project-tag:hover,.skill-project-tag:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff;outline:none}
+:root[data-theme="dark"] .skill-project-tag{border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .skill-project-tag:hover,:root[data-theme="dark"] .skill-project-tag:focus-visible{color:#fff}
+@media(prefers-reduced-motion:reduce){.skill-project-tag{transition:none}}
