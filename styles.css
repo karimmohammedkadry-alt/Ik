@@ -198,3 +198,23 @@
   .hero-visual:hover .hero-code-card{transform:translate3d(0,0,48px) rotate(-5deg)}
   .hero-visual:hover .hero-art-stamp{transform:translateZ(62px) rotate(5deg)}
 }
+
+
+/* Stage 2 — restrained pointer depth and layered hero motion. */
+.hero-visual .portrait-placeholder{
+  transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transform-style:preserve-3d;
+  transition:transform 220ms var(--ease-standard);
+}
+.hero-art-grid,.hero-art-index,.hero-code-card,.portrait-k,.portrait-caption,.portrait-orbit,.hero-art-stamp{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.hero-code-card{transition:transform 420ms var(--ease-editorial);}
+.hero-visual:hover .hero-code-card{transform:translate3d(0,-5px,22px);}
+.hero-visual .portrait-orbit{transition:transform 500ms var(--ease-editorial);}
+.hero-visual:hover .portrait-orbit{transform:translate3d(0,-7px,34px);}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  .hero-visual .portrait-placeholder{transform:none!important;transition:none!important;}
+  .hero-visual:hover .hero-code-card,.hero-visual:hover .portrait-orbit{transform:none;}
+}
