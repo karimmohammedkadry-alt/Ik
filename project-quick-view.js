@@ -69,6 +69,14 @@
       tags.append(tag);
     });
     actions.replaceChildren();
+    const safeExternalUrl=(value)=>{
+      try{
+        const url=new URL(value);
+        return ["https:","http:"].includes(url.protocol)?url.href:"";
+      }catch{return "";}
+    };
+    const liveUrl=safeExternalUrl(project.live);
+    const repoUrl=safeExternalUrl(project.repo);
     const makeLink=(label,url)=>{
       if(!url)return;
       const link=document.createElement("a");
@@ -78,8 +86,9 @@
       link.textContent=label+" ↗";
       actions.append(link);
     };
-    makeLink(project.live&&new URL(project.live).hostname==="github.com"?"Open source repository":"Open live project",project.live);
-    if(project.repo&&project.repo!==project.live)makeLink("Source code",project.repo);
+    const isRepositoryUrl=(value)=>{try{return new URL(value).hostname==="github.com"}catch{return false}};
+    makeLink(isRepositoryUrl(liveUrl)?"Open source repository":"Open live project",liveUrl);
+    if(repoUrl&&repoUrl!==liveUrl)makeLink("Source code",repoUrl);
     dialog.showModal();
   };
 
