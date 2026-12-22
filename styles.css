@@ -224,3 +224,80 @@
 .progress{width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform}
 .hero:before{transform:translate3d(0,var(--hero-scroll-offset,0px),0);transition:transform 120ms linear}
 @media(prefers-reduced-motion:reduce){.progress{transition:none!important}.hero:before{transform:none!important;transition:none!important}}
+
+
+/* Stage 2 — distinct editorial art direction for About, Skills, and Projects. */
+.about-editorial{position:relative;overflow:hidden}
+.about-editorial:after{content:"K / 2026";position:absolute;right:max(40px,calc((100% - 1240px)/2));top:145px;color:var(--line);font:700 clamp(48px,8vw,112px)/1 var(--display);letter-spacing:-.09em;pointer-events:none}
+.about-editorial .section-label,.skills-editorial .section-label,.work-editorial .section-label{position:relative;z-index:1}
+.about-editorial .about-grid{position:relative;grid-template-columns:110px 1.05fr .95fr;gap:clamp(24px,4vw,62px);align-items:start}
+.about-index-visual{display:flex;min-height:330px;flex-direction:column;align-items:flex-start;gap:18px;padding-top:12px}
+.about-index-number{font:700 13px var(--display);color:var(--blue);letter-spacing:.12em}
+.about-index-line{display:block;width:1px;flex:1;min-height:150px;background:linear-gradient(var(--blue),var(--line))}
+.about-index-caption{font:700 8px/1.7 var(--display);letter-spacing:.15em;color:var(--grey)}
+.about-editorial .about-grid>h2{max-width:590px}
+.about-editorial .about-copy{position:relative;padding:26px 0 0 28px;border-left:1px solid var(--line)}
+.about-editorial .about-copy:before{content:"“";position:absolute;left:20px;top:-34px;color:var(--blue);font:700 76px/1 Georgia,serif;opacity:.18}
+.about-editorial .about-copy .lead{font-size:clamp(20px,2vw,25px);letter-spacing:-.035em}
+.about-editorial .about-facts{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.about-editorial .about-facts strong{color:var(--blue)}
+.skills-editorial{position:relative;overflow:hidden}
+.skills-editorial:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--blue)}
+.skills-editorial .skills-layout{grid-template-columns:.78fr 1.22fr;gap:clamp(32px,6vw,90px)}
+.skills-intro{position:sticky;top:120px;align-self:start}
+.skills-overline,.work-overline{font:700 9px var(--display);letter-spacing:.17em;color:var(--blue);margin:0 0 24px}
+.skills-intro h2{font:700 clamp(48px,6.5vw,82px)/1.05 var(--display);letter-spacing:-.075em;margin:0}
+.skills-intro-note{max-width:280px;margin:28px 0 0;color:var(--grey);font-size:13px;line-height:1.8}
+.skills-editorial .skills-grid{gap:12px}
+.skills-editorial .skill{position:relative;min-height:245px;padding:26px 24px 22px;border:0;border-top:2px solid var(--ink);background:var(--white);box-shadow:0 12px 34px #10182808;overflow:hidden}
+.skills-editorial .skill:after{content:"";position:absolute;right:-28px;bottom:-48px;width:112px;height:112px;border:1px solid var(--line);border-radius:50%;transition:transform .5s var(--ease-editorial),border-color .3s}
+.skills-editorial .skill:hover{transform:translateY(-5px);border-top-color:var(--blue);box-shadow:0 20px 45px #10182812}
+.skills-editorial .skill:hover:after{transform:scale(1.35);border-color:var(--blue)}
+.skills-editorial .skill small{font:700 8px var(--display);letter-spacing:.14em}
+.skills-editorial .skill h3{font-size:clamp(18px,2vw,22px);letter-spacing:-.04em}
+.skills-editorial .skill p{position:relative;z-index:1}
+:root[data-theme="dark"] .skills-editorial .skill{background:#202630;box-shadow:none}
+:root[data-theme="dark"] .skills-editorial .skill:hover{border-top-color:#8eabff}
+.work-editorial{position:relative}
+.work-editorial .work-heading{align-items:end;margin-bottom:48px}
+.work-heading-main{max-width:720px}
+.work-overline{margin-bottom:20px}
+.work-editorial .work-heading>p{max-width:290px;padding:0 0 8px 20px;border-left:2px solid var(--blue)}
+.work-editorial .projects{gap:48px 24px}
+.work-editorial .project{position:relative}
+.work-editorial .project-image{isolation:isolate;background:var(--soft);border:0}
+.work-editorial .project-image:after{content:"";position:absolute;inset:0;border:1px solid #11131812;pointer-events:none}
+.work-editorial .project-image img{transition:transform .9s cubic-bezier(.16,1,.3,1),filter .6s}
+.work-editorial .project-image:hover img{transform:scale(1.035);filter:contrast(1.04) saturate(1.08)}
+.work-editorial .project-image>span{left:14px;top:14px;padding:10px 12px;font:700 8px var(--display);letter-spacing:.12em}
+.work-editorial .project-meta{align-items:flex-start;padding:20px 2px 16px}
+.work-editorial .project-meta h3{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.055em}
+.work-editorial .project-details{font-size:11px;font-weight:700;white-space:nowrap}
+.work-editorial .project-arrow{margin-top:2px}
+@media(max-width:900px){
+ .about-editorial .about-grid{grid-template-columns:65px 1fr 1fr;gap:24px}
+ .skills-editorial .skills-layout{grid-template-columns:1fr;gap:34px}
+ .skills-intro{position:static}
+ .skills-intro-note{max-width:420px}
+}
+@media(max-width:650px){
+ .about-editorial:after{top:120px;right:18px;font-size:52px}
+ .about-editorial .about-grid{grid-template-columns:38px 1fr;gap:14px}
+ .about-index-visual{grid-row:1 / span 2;min-height:300px}
+ .about-editorial .about-grid>h2{grid-column:2}
+ .about-editorial .about-copy{grid-column:2;padding:20px 0 0 18px}
+ .about-editorial .about-copy:before{left:8px;top:-22px;font-size:54px}
+ .skills-editorial:before{width:4px}
+ .skills-intro h2{font-size:clamp(44px,12vw,64px)}
+ .skills-editorial .skills-grid{grid-template-columns:1fr}
+ .skills-editorial .skill{min-height:0;padding:23px 20px}
+ .work-editorial .work-heading{display:block}
+ .work-editorial .work-heading>p{margin-top:22px;padding-left:14px}
+ .work-editorial .projects{gap:34px}
+ .work-editorial .project-meta{gap:10px}
+ .work-editorial .project-details{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ .skills-editorial .skill,.skills-editorial .skill:after,.work-editorial .project-image img{transition:none!important}
+ .skills-editorial .skill:hover{transform:none}
+}
