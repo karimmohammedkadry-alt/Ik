@@ -12,7 +12,7 @@
 
   if (loader) {
     if (document.readyState === "complete") {
-      window.setTimeout(dismissLoader, 180);
+      window.setTimeout(dismissLoader, 260);
     } else {
       window.addEventListener(
         "load",
@@ -20,7 +20,7 @@
         { once: true }
       );
     }
-    window.setTimeout(dismissLoader, 5000);
+    window.setTimeout(dismissLoader, 2400);
   }
 
   const revealNodes = document.querySelectorAll(
