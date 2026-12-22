@@ -3,3 +3,9 @@
 @media(max-width:700px){.header .nav.open{display:flex}}
 
 .case-process{grid-template-columns:.8fr 1.2fr}.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.process-grid article{background:var(--soft);padding:22px;min-height:155px}.process-grid small,.case-pagination small{font:700 9px var(--display);letter-spacing:1.4px;color:var(--blue)}.process-grid p{font-size:13px;line-height:1.8;color:#606875;margin:14px 0 0}.case-pagination{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.case-pagination a{padding:24px 0;display:flex;flex-direction:column;gap:12px}.case-pagination a+ a{text-align:right;border-left:1px solid var(--line);padding-left:24px}.case-pagination strong{font:600 17px var(--display)}.case-pagination a:hover strong{color:var(--blue)}.case-pagination a[aria-disabled="true"]{opacity:.35;pointer-events:none}@media(max-width:700px){.case-process{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr}.case-pagination a{padding:20px 10px 20px 0}.case-pagination a+a{padding-left:12px}.case-pagination strong{font-size:14px}}
+
+/* Stage 6 — keyboard and touch navigation polish */
+.menu-toggle:focus-visible,.nav a:focus-visible,.nav button:focus-visible,.case-pagination a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.case-cover img[hidden]{display:none}
+@media(max-width:700px){.header .nav.open{max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}.header .nav.open a,.header .nav.open button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.nav,.menu-toggle,.case-pagination a{scroll-behavior:auto;transition:none!important}}
