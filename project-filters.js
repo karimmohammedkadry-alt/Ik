@@ -6,6 +6,21 @@
   const projectSort = document.querySelector("#project-sort");
   const resultCount = document.querySelector("#project-result-count");
   const projectCards = [...document.querySelectorAll(".project[data-category]")];
+  const projectRegistry = window.PORTFOLIO_PROJECTS || {};
+  const searchIndex = new Map(projectCards.map((card) => {
+    const caseLink = card.querySelector('a[href*="project.html?id="]');
+    const projectId = caseLink
+      ? new URL(caseLink.href, location.href).searchParams.get("id")
+      : "";
+    const project = projectRegistry[projectId] || {};
+    const searchableDetails = [
+      project.name, project.summary, project.type, project.frontend,
+      project.backend, project.status, ...(project.languages || []),
+      ...(project.frameworks || []), ...(project.tools || []),
+      ...(project.features || [])
+    ].filter(Boolean).join(" ");
+    return [card, normalizeSearch(card.textContent + " " + searchableDetails)];
+  }));
 
   if (!projectGrid || !projectCards.length) return;
 
@@ -43,7 +58,7 @@
       const matchesCategory =
         activeFilter === "all" || card.dataset.category === activeFilter;
       const matchesText =
-        !query || normalizeSearch(card.textContent).includes(query);
+        !query || (searchIndex.get(card) || normalizeSearch(card.textContent)).includes(query);
 
       card.hidden = !(matchesCategory && matchesText);
       return !card.hidden;
