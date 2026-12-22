@@ -157,3 +157,21 @@
 @media(max-width:900px){.hero-visual{min-height:470px}.portrait-frame{height:430px;width:min(370px,90%)}.hero-code-card{top:23%;width:72%}.portrait-k{margin-top:85px}}
 @media(max-width:650px){.hero-visual{min-height:390px;margin-top:10px}.portrait-frame{height:350px;width:min(310px,82%);padding:12px;box-shadow:14px 16px 0 #245bff}.hero-code-card{top:25%;left:7%;width:73%;padding:0 11px 12px}.hero-code-top{height:30px}.hero-code-lines{gap:5px;font-size:9px}.portrait-k{font-size:125px;margin-top:70px;letter-spacing:-18px}.hero-art-stamp{right:10px;bottom:60px;font-size:7px}.hero-art-index{top:14px;left:14px;right:14px;font-size:7px}.frame-note{padding:9px 11px;font-size:8px}.note-top{right:-12px}.note-bottom{left:-12px}}
 @media(prefers-reduced-motion:reduce){.portrait-frame,.hero-code-card,.portrait-orbit{animation:none!important;transition:none!important}.hero-visual:hover .portrait-frame,.hero-visual:hover .hero-code-card{transform:none}}
+
+
+/* Shared mobile navigation rules: one breakpoint and one source of truth. */
+@media(max-width:700px){
+  .header{height:72px;width:calc(100% - 40px)}
+  .menu-toggle{display:flex;flex-direction:column;gap:6px;padding:10px;cursor:pointer}
+  .menu-toggle i{width:24px;height:2px;background:var(--ink)}
+  .nav{
+    display:none;position:absolute;top:72px;left:-20px;right:-20px;
+    transform:none;z-index:20;background:var(--white);padding:22px 24px;
+    flex-direction:column;align-items:stretch;gap:14px;
+    border-bottom:1px solid var(--line);box-shadow:0 18px 30px #11131812;
+  }
+  .nav.open{display:flex}
+  .nav>a,.nav button{min-height:44px}
+  .nav .nav-contact{text-align:center}
+  .header .nav.open{max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
+}
