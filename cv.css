@@ -33,3 +33,28 @@
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 @media print{.skip-link{display:none!important}}
+
+
+/* Stage 2 — refined A4 pagination and readable printed CV details. */
+@media print{
+  @page{size:A4;margin:13mm 14mm}
+  html,body{height:auto!important;min-height:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .resume-header,section,footer,.skill-grid p,li{break-inside:avoid;page-break-inside:avoid}
+  .resume-header{align-items:flex-start;gap:18px}
+  .resume-header>div:first-child{min-width:0}
+  .contact{max-width:42%;overflow-wrap:anywhere;text-align:right}
+  h1,h2{break-after:avoid-page;page-break-after:avoid}
+  section p,li{orphans:3;widows:3}
+  .skill-grid{gap:2px 22px}
+  .skill-grid p{font-size:10.5px}
+  a{overflow-wrap:anywhere;text-decoration:none}
+}
+@media(max-width:420px){
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .toolbar-actions{width:100%;justify-content:space-between}
+  .toolbar-actions button{min-height:42px}
+  .resume-header h1{font-size:clamp(34px,10vw,46px)}
+  .contact{font-size:11px;max-width:100%;overflow-wrap:anywhere}
+  .skill-grid p{align-items:flex-start;flex-direction:column;gap:2px}
+  .skill-grid span{text-align:left}
+}
