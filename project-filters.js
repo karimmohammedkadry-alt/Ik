@@ -40,7 +40,7 @@
       project.backend, project.status, ...(project.languages || []),
       ...(project.frameworks || []), ...(project.tools || []),
       ...(project.features || [])
-    ].filter(Boolean).join(" ");
+    ].filter((value)=>value&&!/^(not verified|not documented|source repository needed)$/i.test(String(value).trim())).join(" ");
     return [card, normalizeSearch(card.textContent + " " + searchableDetails)];
   }));
 
