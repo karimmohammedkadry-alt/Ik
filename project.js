@@ -21,6 +21,10 @@ if(menuButton&&nav){
  });
 }
 
+const projects = window.PORTFOLIO_PROJECTS;
+const caseStudyDetails = window.PORTFOLIO_CASE_STUDY_DETAILS;
+const projectOrder = Object.keys(projects);
+
 const params=new URLSearchParams(location.search);const id=params.get("id")||"";
 const p=projects[id];const loader=document.querySelector(".site-loader");const dismiss=()=>{if(loader){loader.classList.add("is-hidden");setTimeout(()=>loader.remove(),600)}};
 if(!p){document.querySelector("#case-title").textContent="Project not found";document.querySelector("#case-summary").textContent="This project link is not available. Return to the portfolio to explore the full collection.";document.querySelector("#case-overview").textContent="No case study data was found for this address.";document.querySelector("#case-live").hidden=true;document.querySelector("#case-repo").hidden=true;}else{
@@ -41,9 +45,6 @@ const progress=document.querySelector(".progress");addEventListener("scroll",()=
 
 // Evidence-led narrative for each case study. Descriptions avoid claiming unverified production outcomes.
 
-const projects = window.PORTFOLIO_PROJECTS;
-const caseStudyDetails = window.PORTFOLIO_CASE_STUDY_DETAILS;
-const projectOrder = Object.keys(projects);
 if(p){
  const detail=caseStudyDetails[id]||{};
  for(const [node,key] of [["case-role","role"],["case-challenge","challenge"],["case-approach","approach"],["case-outcome","outcome"]]){
