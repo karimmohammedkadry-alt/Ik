@@ -11,7 +11,8 @@ This phase covers project discovery, case studies, source-backed image galleries
 - Multi-keyword search: every entered term must match, even when terms appear in different parts of a project's indexed details.
 - Unverified technology placeholders (such as `Not verified`) are excluded from technology chips and search indexing, so they cannot be mistaken for confirmed skills or filters.
 - Accessible quick-view dialogs with project facts, technology filters, and source/live links; external actions accept only HTTP(S) URLs and safely skip malformed or unsupported schemes.
-- Case-study live/source actions apply the same HTTP(S)-only URL validation and hide unavailable links.
+- Case-study live/source actions apply the same HTTP(S)-only URL validation and hide unavailable links; the iframe uses the validated URL and external tabs use `noopener noreferrer`.
+- Contact-form copy clarifies that a configured email app is required; the site does not send or store messages.
 - Ten dynamic case-study routes backed by a single project registry.
 - Evidence-led role, challenge, approach, and outcome narratives.
 - Source-backed image galleries, expanded image preview dialog, and fallback behavior for unavailable gallery assets.
