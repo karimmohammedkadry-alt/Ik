@@ -20,7 +20,9 @@ Ik/
 ├── index.html          # Main portfolio page and project cards
 ├── tokens.css          # Shared design tokens used by all pages
 ├── styles.css          # Main page styles, responsive rules, and theme styles
-├── script.js           # Navigation, project discovery, scroll, and contact behavior
+├── script.js           # Shared navigation, loader, reveal, image, and scroll behavior
+├── project-filters.js  # Project search, category filters, sorting, and empty state
+├── contact.js          # Contact form email preparation
 ├── theme.js            # Shared light/dark theme controller
 ├── project.html        # Dynamic project case-study template
 ├── project.css         # Case-study page styles
@@ -36,7 +38,7 @@ This is the **current** repository layout. Further modularization may be introdu
 ## Pages and runtime
 
 ### Main portfolio
-- `index.html` loads `tokens.css` before `styles.css`, then the shared theme controller and main interaction script.
+- `index.html` loads `tokens.css` before `styles.css`, then deferred scripts in dependency order: `theme.js`, `script.js`, `project-filters.js`, and `contact.js`.
 - Project cards link to the relevant external project/repository and to an internal case study.
 - Search, category filters, and sorting operate on the project cards already present in the page.
 
