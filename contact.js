@@ -25,7 +25,7 @@
     const note = document.querySelector("#contact-form-note");
     if (note) {
       note.textContent =
-        "Your email app should open with the message prepared. Review it and press Send there.";
+        "If an email app is configured, it should open with your message prepared. Review it and press Send there.";
     }
 
     window.location.href =
