@@ -51,8 +51,21 @@
     addFact("PROJECT STATUS",project.status);
     tags.replaceChildren();
     [...(project.languages||[]),...(project.frameworks||[])].filter((item,index,list)=>item&&list.indexOf(item)===index).slice(0,12).forEach(item=>{
-      const tag=document.createElement("span");
+      const tag=document.createElement("button");
+      tag.type="button";
+      tag.className="quick-dialog-tag-filter";
       tag.textContent=item;
+      tag.setAttribute("aria-label","Find other projects using "+item);
+      tag.addEventListener("click",()=>{
+        dialog.close();
+        const search=document.querySelector("#project-search");
+        if(search){
+          search.value=item;
+          search.dispatchEvent(new Event("input",{bubbles:true}));
+          document.querySelector("#work")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+          search.focus({preventScroll:true});
+        }
+      });
       tags.append(tag);
     });
     actions.replaceChildren();
