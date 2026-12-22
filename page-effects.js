@@ -55,7 +55,19 @@
   const projectImages = document.querySelectorAll(".project-image img");
   const prepareImage = (image) => {
     const markLoaded = () => image.classList.add("is-loaded");
-    const markFailed = () => image.classList.add("image-failed");
+    const markFailed = () => {
+      image.classList.add("image-failed");
+      const frame = image.closest(".project-image");
+      if (!frame) return;
+      frame.classList.add("has-image-failed");
+      if (!frame.querySelector(".image-fallback")) {
+        const fallback = document.createElement("span");
+        fallback.className = "image-fallback";
+        fallback.setAttribute("aria-hidden", "true");
+        fallback.textContent = "PREVIEW UNAVAILABLE";
+        frame.append(fallback);
+      }
+    };
 
     if (image.complete) {
       if (image.naturalWidth > 0) markLoaded();
