@@ -374,3 +374,24 @@ html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
  .skeleton-line:after,.skeleton-pill:after,.skeleton-stats span:after,.skeleton-topline:after,.skeleton-art-tag:after,.skeleton-art-core:after,.skeleton-loading-dot{animation:none}
  .skeleton-loader{transition:none}
 }
+
+
+/* Stage 2 — resolve the final hero depth cascade in one authoritative layer. */
+.hero-visual .hero-art-grid{transform:translateZ(-34px) scale(1.08)}
+.hero-visual .hero-art-index{transform:translateZ(26px)}
+.hero-visual .hero-code-card{transform:translate3d(0,0,48px) rotate(-5deg)}
+.hero-visual .portrait-k{transform:translateZ(24px)}
+.hero-visual .portrait-caption{transform:translateZ(32px)}
+.hero-visual .portrait-orbit{transform:translateZ(12px)}
+.hero-visual .hero-art-stamp{transform:translateZ(62px) rotate(5deg)}
+.hero-visual:hover .hero-code-card{transform:translate3d(0,-5px,68px) rotate(-2deg)}
+.hero-visual:hover .portrait-orbit{transform:translate3d(0,-7px,34px)}
+.hero-visual:hover .hero-art-stamp{transform:translate3d(-5px,-6px,78px) rotate(2deg)}
+@media(max-width:650px){
+ .hero-visual .hero-code-card{transform:translate3d(0,0,34px) rotate(-5deg)}
+ .hero-visual:hover .hero-code-card{transform:translate3d(0,-4px,44px) rotate(-2deg)}
+ .hero-visual .hero-art-stamp{transform:translateZ(45px) rotate(5deg)}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+ .hero-visual .hero-art-grid,.hero-visual .hero-art-index,.hero-visual .hero-code-card,.hero-visual .portrait-k,.hero-visual .portrait-caption,.hero-visual .portrait-orbit,.hero-visual .hero-art-stamp{transform:none!important}
+}
