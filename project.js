@@ -108,7 +108,8 @@ if(galleryItems.length){
  });
  selectGalleryItem(galleryItems[0],0);
 }
-for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
+const isVerifiedLabel=(value)=>value&&!/^(not verified|not documented|source repository needed)$/i.test(String(value).trim());
+for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).filter(isVerifiedLabel).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
 const features=document.querySelector("#case-features");(p.features||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;features.append(li)});
 }
 
