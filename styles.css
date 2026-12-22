@@ -112,3 +112,14 @@
 @media(max-width:900px){.nav{gap:clamp(8px,1.5vw,14px)}.nav .theme-toggle{font-size:10px;padding-inline:8px}}
 @media(max-width:650px){.nav .theme-toggle{width:100%;justify-content:center}.theme-toggle{min-height:46px}.project-meta{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.hero-visual .portrait-orbit,.hero-visual .portrait-frame,.project-image{animation:none!important}.reveal{will-change:auto}}
+
+
+/* Dark theme coverage for project case-study surfaces */
+:root[data-theme="dark"] .case-cover{background:#202630;border-color:var(--line)}
+:root[data-theme="dark"] .case-cover span{background:#202630;color:#f3f5f8}
+:root[data-theme="dark"] .case-overview-copy p,:root[data-theme="dark"] .case-note,:root[data-theme="dark"] .process-grid p{color:#b9c1ce}
+:root[data-theme="dark"] .case-stack-grid article,:root[data-theme="dark"] .feature-list li,:root[data-theme="dark"] .process-grid article{background:#191d25}
+:root[data-theme="dark"] .tag-list span{background:#202630;color:#f3f5f8;border-color:var(--line)}
+:root[data-theme="dark"] .case-pagination a{border-color:var(--line)}
+:root[data-theme="dark"] .case-pagination strong{color:var(--ink)}
+:root[data-theme="dark"] .back-link{color:#9db4ff}
