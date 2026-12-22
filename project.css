@@ -39,3 +39,11 @@
 @media(prefers-reduced-motion:reduce){
   .case-pagination a:hover strong{color:inherit}
 }
+
+/* Stage 2 — reliable case-study preview fallback for failed remote thumbnails. */
+.case-cover.image-unavailable{display:grid;place-items:center;background:linear-gradient(135deg,#edf0f6,#e4eaf5)}
+.case-cover.image-unavailable img{display:none}
+.case-cover.image-unavailable span{position:static;display:grid;place-items:center;min-height:100%;padding:30px;background:transparent;color:#737d90;font:700 10px var(--display);letter-spacing:2px;text-align:center}
+.case-cover.image-unavailable span:before{content:"";display:block;width:30px;height:30px;margin:0 auto 16px;border:1px solid var(--blue);border-radius:50%;opacity:.65}
+:root[data-theme="dark"] .case-cover.image-unavailable{background:linear-gradient(135deg,#1b202b,#222d43)}
+:root[data-theme="dark"] .case-cover.image-unavailable span{color:#aeb8ca}
