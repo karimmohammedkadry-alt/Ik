@@ -9,11 +9,11 @@ Browser
 ├── index.html
 │   ├── tokens.css → styles.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-filters.js → contact.js
+│       → project-filters.js → project-quick-view.js → contact.js
 ├── project.html
 │   ├── tokens.css → styles.css → project.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-data.js → project.js
+│       → project-data.js → project-gallery-data.js → project.js
 └── cv.html
     ├── tokens.css → cv.css
     └── theme.js
@@ -34,11 +34,13 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
+| `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
 | `contact.js` | Contact validation and local `mailto:` composition |
 | `project.html` | Reusable case-study document shell |
 | `project.css` | Case-study layout and responsive styles |
 | `project-data.js` | Project registry and case-study narrative data |
-| `project.js` | Case-study rendering and previous/next navigation only |
+| `project-gallery-data.js` | Verified source-repository image assets for project galleries |
+| `project.js` | Case-study rendering, source-backed gallery interactions, preview dialog, optional live embed, and previous/next navigation |
 | `cv.html` | CV content and print action |
 | `cv.css` | CV screen and print styles |
 
@@ -77,6 +79,8 @@ When adding a project:
 - Project discovery is client-side and operates on the project cards already in the page.
 - Contact form validation is browser-native. Submission prepares a `mailto:` URL; no message database or server endpoint is configured.
 - The `id` query parameter selects the case-study registry entry.
+- Project galleries reference image assets in the corresponding public source repositories; they are selected assets, not claims of full-page screenshots.
+- The embedded preview is opt-in and sandboxed; third-party sites may deny framing.
 - Some project images depend on third-party preview services and are not guaranteed to remain available.
 
 ## 5. Accessibility and design constraints
