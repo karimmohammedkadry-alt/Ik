@@ -12,11 +12,11 @@
 
   if (loader) {
     if (document.readyState === "complete") {
-      window.setTimeout(dismissLoader, 260);
+      window.setTimeout(dismissLoader, 450);
     } else {
       window.addEventListener(
         "load",
-        () => window.setTimeout(dismissLoader, 260),
+        () => window.setTimeout(dismissLoader, 450),
         { once: true }
       );
     }
