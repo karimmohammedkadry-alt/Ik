@@ -15,3 +15,13 @@
 .toolbar-actions .theme-toggle{background:transparent;color:var(--ink);border-color:var(--line)}
 @media(max-width:650px){.toolbar-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}.toolbar-actions .theme-toggle{font-size:10px;padding:8px}}
 @media print{.theme-toggle{display:none!important}:root[data-theme="dark"] body,:root[data-theme="dark"] .resume{background:#fff!important;color:#111!important}:root[data-theme="dark"] section p,:root[data-theme="dark"] li{color:#414752!important}:root[data-theme="dark"] .skill-grid strong{color:#111!important}}
+
+
+/* Keep the CV printout readable regardless of the selected screen theme. */
+@media print{
+  :root,:root[data-theme="dark"]{color-scheme:light;--ink:#111318;--muted:#606875;--line:#e4e7ed}
+  body,:root[data-theme="dark"] body{background:#fff!important;color:#111318!important}
+  .resume,:root[data-theme="dark"] .resume{background:#fff!important;color:#111318!important;box-shadow:none!important}
+  section p,:root[data-theme="dark"] section p,:root[data-theme="dark"] li{color:#414752!important}
+  .contact,:root[data-theme="dark"] .contact{color:#606875!important}
+}
