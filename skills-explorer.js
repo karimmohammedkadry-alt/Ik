@@ -19,13 +19,12 @@
     ...(project.features || [])
   ].filter(Boolean).join(" ").toLocaleLowerCase()).join(" ");
 
+  const searchableTokens = new Set(searchableText.split(/[^a-z0-9+#.]+/).filter(Boolean));
   const matchesSkill = (skill) => {
-    const escaped = skill.toLocaleLowerCase().replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  const skills = [...document.querySelectorAll("#skills .skill")];
-  skills.forEach((card, index) => {
-    const matching = groups[index].filter((skill) =>
-      searchableText.includes(skill.toLocaleLowerCase())
-    );");
-    return new RegExp("(^|[^a-z0-9])" + escaped + "($|[^a-z0-9])", "i").test(searchableText);
+    const normalized = skill.toLocaleLowerCase().trim();
+    return normalized.includes(" ")
+      ? searchableText.includes(normalized)
+      : searchableTokens.has(normalized);
   };
 
   const skills = [...document.querySelectorAll("#skills .skill")];
