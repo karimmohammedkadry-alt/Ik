@@ -8,6 +8,8 @@ This phase covers project discovery, case studies, source-backed image galleries
 
 - Ten project cards with category filters, search, sorting, result counts, empty state, and shareable URL query state.
 - Search indexing across verified project descriptions, technologies, tools, status, and documented features.
+- Multi-keyword search: every entered term must match, even when terms appear in different parts of a project's indexed details.
+- Unverified technology placeholders (such as `Not verified`) are excluded from technology chips and search indexing, so they cannot be mistaken for confirmed skills or filters.
 - Accessible quick-view dialogs with project facts, technology filters, and source/live links.
 - Ten dynamic case-study routes backed by a single project registry.
 - Evidence-led role, challenge, approach, and outcome narratives.
@@ -32,7 +34,7 @@ No screenshots, frameworks, backend capabilities, or production behavior should 
 
 ## Static QA
 
-The latest static review passed 21/21 checks, including JavaScript syntax, script ordering, unique page IDs, project-card count, gallery fallback logic, iframe sandbox restrictions, documentation, and CSS brace balance.
+The latest broad static review passed 21/21 checks. A follow-up focused review confirmed JavaScript syntax, placeholder handling, multi-keyword search, ShopFlow linking, gallery fallback logic, iframe sandbox restrictions, and CSS brace balance. Static checks are only source-level checks; they do not exercise real browser behavior.
 
 These checks do not replace a real browser test.
 
