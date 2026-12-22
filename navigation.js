@@ -11,7 +11,7 @@
 
     if (open) {
       const firstLink = nav.querySelector("a, button");
-      if (firstLink && window.matchMedia("(max-width: 700px)").matches) {
+      if (firstLink && window.matchMedia("(max-width: 820px)").matches) {
         firstLink.focus();
       }
     } else if (restoreFocus) {
