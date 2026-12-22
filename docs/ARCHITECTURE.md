@@ -30,7 +30,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `styles.css` | Main-page styles, responsive behavior, theme, and motion rules |
 | `theme.js` | Shared theme initialization and persistence |
 | `navigation.js` | Accessible responsive navigation shared by the main and case-study pages |
-| `page-effects.js` | Loader dismissal, reveal-on-scroll, project image states, and case-study image fallback |
+| `page-effects.js` | Branded skeleton loading screen lifecycle, reveal-on-scroll, project image states, and case-study image fallback |
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
