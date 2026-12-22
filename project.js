@@ -39,7 +39,7 @@ const expandButton=document.querySelector("#preview-expand");
 const previewDialog=document.querySelector("#preview-dialog");
 const dialogImage=document.querySelector("#preview-dialog-image");
 const closePreview=()=>{if(previewDialog.open)previewDialog.close();expandButton.focus();};
-const markImageAvailable=()=>{image.hidden=false;imageFrame.classList.remove("image-unavailable");imageLabel.textContent="PROJECT PREVIEW";expandButton.disabled=false;dialogImage.src=p.image;dialogImage.alt=p.name+" expanded project preview";document.querySelector("#preview-dialog-title").textContent=p.name.toUpperCase()+" / PREVIEW";};
+const markImageAvailable=()=>{image.hidden=false;imageFrame.classList.remove("image-unavailable");imageLabel.textContent="PROJECT PREVIEW";expandButton.disabled=false;dialogImage.src=currentPreviewSrc;dialogImage.alt=p.name+" expanded project preview";document.querySelector("#preview-dialog-title").textContent=p.name.toUpperCase()+" / PREVIEW";};
 document.querySelector("#preview-dialog-close").addEventListener("click",closePreview);
 previewDialog.addEventListener("click",(event)=>{if(event.target===previewDialog)closePreview();});
 expandButton.addEventListener("click",()=>{if(!expandButton.disabled)previewDialog.showModal();});
