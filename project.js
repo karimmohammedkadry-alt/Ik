@@ -13,14 +13,16 @@ const caseTitle=document.querySelector("#case-title");caseTitle.replaceChildren(
 for(const [id,key] of [["case-summary","summary"],["case-overview","overview"],["case-purpose","purpose"],["case-type","type"],["case-frontend","frontend"],["case-backend","backend"],["case-status","status"],["case-notes","notes"]])document.getElementById(id).textContent=p[key]||"Not documented";
 const liveLink=document.querySelector("#case-live");
 const repoLink=document.querySelector("#case-repo");
+const safeExternalUrl=(value)=>{try{const url=new URL(value);return ["https:","http:"].includes(url.protocol)?url.href:""}catch{return ""}};
+const liveUrl=safeExternalUrl(p.live);
 const isRepositoryUrl=(value)=>{try{return new URL(value).hostname==="github.com"}catch{return false}};
-liveLink.href=p.live;
+if(liveUrl)liveLink.href=liveUrl;else liveLink.hidden=true;
 liveLink.querySelector("span").textContent="↗";
 const demoSection=document.querySelector("#case-demo");
 const demoButton=document.querySelector("#load-demo");
 const demoFrame=document.querySelector("#case-demo-frame");
 const demoIframe=document.querySelector("#case-demo-iframe");
-if(!isRepositoryUrl(p.live)&&/^https:\/\//i.test(p.live)){
+if(liveUrl&&!isRepositoryUrl(liveUrl)){
  demoSection.hidden=false;
  demoButton.addEventListener("click",()=>{
   demoIframe.src=p.live;
@@ -28,9 +30,10 @@ if(!isRepositoryUrl(p.live)&&/^https:\/\//i.test(p.live)){
   demoButton.textContent="Reload interactive preview";
  });
 }
-liveLink.firstChild.textContent=isRepositoryUrl(p.live)?"View project repository ":"View live project ";
-repoLink.hidden=!p.repo||p.repo===p.live;
-if(p.repo)repoLink.href=p.repo;
+liveLink.firstChild.textContent=isRepositoryUrl(liveUrl)?"View project repository ":"View live project ";
+const repoUrl=safeExternalUrl(p.repo);
+repoLink.hidden=!repoUrl||repoUrl===liveUrl;
+if(repoUrl)repoLink.href=repoUrl;
 const image=document.querySelector("#case-image");
 const imageFrame=image.closest(".case-cover");
 const imageLabel=document.querySelector("#case-image-label");
