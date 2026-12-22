@@ -5,5 +5,4 @@
 /* Stage 6 — keyboard and touch navigation polish */
 .menu-toggle:focus-visible,.nav a:focus-visible,.nav button:focus-visible,.case-pagination a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .case-cover img[hidden]{display:none}
-@media(max-width:700px){}
 @media(prefers-reduced-motion:reduce){.nav,.menu-toggle,.case-pagination a{scroll-behavior:auto;transition:none!important}}
