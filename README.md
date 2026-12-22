@@ -23,6 +23,7 @@ Ik/
 ├── theme.js
 ├── navigation.js
 ├── page-effects.js
+├── hero-interaction.js
 ├── scroll.js
 ├── project-filters.js
 ├── contact.js
@@ -46,9 +47,10 @@ Deferred scripts load in this order:
 1. `theme.js` — shared light/dark theme.
 2. `navigation.js` — accessible responsive navigation.
 3. `page-effects.js` — loader, reveal-on-scroll, and image states.
-4. `scroll.js` — scroll progress, active section, and footer year.
-5. `project-filters.js` — search, category filtering, sorting, and empty state.
-6. `contact.js` — form validation and local email composition.
+4. `hero-interaction.js` — optional pointer-driven depth on the hero artwork; disabled for touch and reduced-motion users.
+5. `scroll.js` — scroll progress, active section, and footer year.
+6. `project-filters.js` — search, category filtering, sorting, and empty state.
+7. `contact.js` — form validation and local email composition.
 
 ### Project case studies
 `project.html` loads shared page modules first, then `project-data.js`, followed by `project.js`. The data file exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the renderer consumes those registries.
