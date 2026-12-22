@@ -37,7 +37,8 @@ Ik/
 ├── cv.html
 ├── cv.css
 ├── docs/
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── PHASE-3-REVIEW.md
 └── README.md
 ```
 
@@ -78,6 +79,8 @@ No package installation or build step is required.
 4. Open `http://localhost:8000`.
 
 A local HTTP server is recommended for consistent browser behavior.
+
+The current implementation and outstanding Phase 3 acceptance checks are tracked in [`docs/PHASE-3-REVIEW.md`](docs/PHASE-3-REVIEW.md).
 
 ## Accuracy and known limitations
 
