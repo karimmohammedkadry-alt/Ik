@@ -601,3 +601,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 .work-editorial .project-image .image-fallback{position:absolute;z-index:3;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--blue) 7%,var(--soft)));color:var(--grey);font:700 10px var(--display);letter-spacing:2px;text-align:center}
 .work-editorial .project-image .image-fallback:before{content:"";position:absolute;top:calc(50% - 24px);width:28px;height:28px;border:1px solid var(--blue);border-radius:50%;opacity:.55}
 :root[data-theme="dark"] .work-editorial .project-image .image-fallback{background:linear-gradient(135deg,#1b202b,#222d43);color:#aeb8ca}
+
+
+/* Stage 2 — keep compact hero metadata readable in both themes. */
+.hero-side{color:var(--grey)}
