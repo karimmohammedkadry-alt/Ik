@@ -301,3 +301,27 @@
  .skills-editorial .skill,.skills-editorial .skill:after,.work-editorial .project-image img{transition:none!important}
  .skills-editorial .skill:hover{transform:none}
 }
+
+
+/* Stage 2 — scroll choreography and section-to-section continuity. */
+html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
+.section{scroll-margin-top:clamp(76px,9vh,104px)}
+.section-label{transition:color var(--motion-base) var(--ease-standard)}
+.section-label span:first-child{display:inline-block;transition:transform var(--motion-base) var(--ease-editorial),color var(--motion-base) var(--ease-standard)}
+.section.is-current-section .section-label span:first-child{transform:translateX(4px);color:var(--ink)}
+.section.is-current-section .section-label span:first-child:after{content:" /";color:var(--blue)}
+.about-editorial,.skills-editorial,.work-editorial,.cv-center,.contact{scroll-margin-top:88px}
+.about-editorial .about-index-line{transform-origin:top;transition:transform 900ms var(--ease-editorial)}
+.about-editorial.is-current-section .about-index-line{transform:scaleY(1)}
+.skills-editorial .skill,.work-editorial .project{transition-timing-function:var(--ease-editorial)}
+.project-image:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:700px){
+ html{scroll-padding-top:78px}
+ .section{scroll-margin-top:78px}
+ .about-editorial,.skills-editorial,.work-editorial,.cv-center,.contact{scroll-margin-top:78px}
+ .section.is-current-section .section-label span:first-child{transform:translateX(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .section-label span:first-child,.about-editorial .about-index-line{transition:none!important;transform:none!important}
+}
