@@ -47,3 +47,19 @@
 .case-cover.image-unavailable span:before{content:"";display:block;width:30px;height:30px;margin:0 auto 16px;border:1px solid var(--blue);border-radius:50%;opacity:.65}
 :root[data-theme="dark"] .case-cover.image-unavailable{background:linear-gradient(135deg,#1b202b,#222d43)}
 :root[data-theme="dark"] .case-cover.image-unavailable span{color:#aeb8ca}
+
+
+/* Stage 3 — accessible, on-demand project preview viewer. */
+.case-cover{isolation:isolate}
+.preview-expand{position:absolute;right:18px;bottom:18px;z-index:2;border:1px solid rgba(255,255,255,.55);background:rgba(15,20,29,.86);color:#fff;padding:12px 16px;font:700 11px var(--display);letter-spacing:.04em;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.preview-expand:hover:not(:disabled){background:var(--blue);transform:translateY(-2px)}
+.preview-expand:disabled{opacity:0;pointer-events:none}
+.preview-expand:focus-visible,.preview-dialog button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.preview-dialog{width:min(1100px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);background:var(--surface,#fff);color:var(--text,#111);box-shadow:0 24px 90px rgba(0,0,0,.35)}
+.preview-dialog::backdrop{background:rgba(8,12,20,.82);backdrop-filter:blur(8px)}
+.preview-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font:700 10px var(--display);letter-spacing:.1em}
+.preview-dialog-bar button{border:0;background:transparent;color:inherit;font:700 12px var(--body);cursor:pointer;padding:8px}
+.preview-dialog>img{display:block;width:100%;height:auto;max-height:calc(100vh - 100px);object-fit:contain;background:#e9edf4}
+:root[data-theme="dark"] .preview-dialog{background:#171d27;color:#f4f6fa}
+@media(max-width:600px){.preview-expand{right:10px;bottom:10px;padding:10px 12px}.preview-dialog-bar{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.preview-expand{transition:none}}
