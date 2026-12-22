@@ -63,11 +63,13 @@
 
   const updateProjects = () => {
     const query = normalizeSearch(projectSearch?.value || "");
+    const searchTerms = query.split(/\s+/).filter(Boolean);
     const visibleCards = projectCards.filter((card) => {
       const matchesCategory =
         activeFilter === "all" || card.dataset.category === activeFilter;
+      const indexedText = searchIndex.get(card) || normalizeSearch(card.textContent);
       const matchesText =
-        !query || (searchIndex.get(card) || normalizeSearch(card.textContent)).includes(query);
+        !searchTerms.length || searchTerms.every((term) => indexedText.includes(term));
 
       card.hidden = !(matchesCategory && matchesText);
       return !card.hidden;
