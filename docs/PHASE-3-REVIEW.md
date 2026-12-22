@@ -35,9 +35,9 @@ No screenshots, frameworks, backend capabilities, or production behavior should 
 
 ## Static QA
 
-The latest broad static review passed 21/21 checks. A follow-up focused review confirmed JavaScript syntax, placeholder handling, multi-keyword search, ShopFlow linking, gallery fallback logic, iframe sandbox restrictions, and CSS brace balance. Static checks are only source-level checks; they do not exercise real browser behavior.
+The latest consolidated source-level review passed **20/20 checks**, including JavaScript syntax, ten project records and case-study links, HTTP(S)-only external URL validation, exact-token skill matching, multi-keyword search, shareable query state, all 72 gallery references, the ShopFlow demo/source separation, Athar evidence handling, and the iframe sandbox restriction. Earlier focused reviews also passed 14/14 and 10/10 checks after the corresponding fixes.
 
-These checks do not replace a real browser test.
+Static checks are only source-level checks; they do not exercise real browser behavior and do not replace the acceptance checks below.
 
 ## Acceptance checks still required
 
