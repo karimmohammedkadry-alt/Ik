@@ -18,7 +18,6 @@
 
     if (progress) {
       progress.style.transform = `scaleX(${percentage / 100})`;
-      progress.setAttribute("aria-valuenow", String(Math.round(percentage)));
     }
 
     if (hero && !reducedMotion.matches) {
