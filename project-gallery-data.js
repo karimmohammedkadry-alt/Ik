@@ -2,6 +2,9 @@
  * These are selected project assets, not fabricated interface screenshots.
  */
 window.PORTFOLIO_PROJECT_GALLERIES = {
+  "codex-app-store": [
+    { label: "App Store brand mark", src: "https://raw.githubusercontent.com/karimmohammedkadry-alt/CODEX-STORE/main/assets/codex-logo.png" }
+  ],
   "flora-fashion": [
     { label: "Storefront hero", src: "https://raw.githubusercontent.com/karimmohammedkadry-alt/flora-fashion-hijab/main/Store/frontend/images/hero.jpg" },
     { label: "Campaign banner", src: "https://raw.githubusercontent.com/karimmohammedkadry-alt/flora-fashion-hijab/main/Store/frontend/images/banner.jpg" },
