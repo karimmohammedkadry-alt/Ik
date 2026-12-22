@@ -218,3 +218,9 @@
   .hero-visual .portrait-placeholder{transform:none!important;transition:none!important;}
   .hero-visual:hover .hero-code-card,.hero-visual:hover .portrait-orbit{transform:none;}
 }
+
+
+/* Stage 2 — scroll response: compositor-friendly progress and quiet depth cue. */
+.progress{transform:scaleX(0);transform-origin:left center;will-change:transform}
+.hero:before{transform:translate3d(0,var(--hero-scroll-offset,0px),0);transition:transform 120ms linear}
+@media(prefers-reduced-motion:reduce){.progress{transform:none!important}.hero:before{transform:none!important;transition:none!important}}
