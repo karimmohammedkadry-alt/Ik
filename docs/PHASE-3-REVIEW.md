@@ -18,7 +18,7 @@ This phase covers project discovery, case studies, source-backed image galleries
 - Gallery asset paths checked against their source repositories: 72 references across seven projects. This confirms repository path existence, not successful browser delivery of every image.
 - Optional live demo iframe, loaded only after a visitor action, with a restrictive sandbox that excludes same-origin access.
 - ShopFlow's homepage and case-study links point to its documented demo URL, while its source repository remains a separate link.
-- Interactive skill chips that search the project collection for related technologies and tools.
+- Interactive skill chips that search the project collection for related technologies and tools, using whole-token matching to avoid false matches such as `AI` inside `GenAI`.
 - Keyboard focus states, responsive styling, dark-mode styling, and reduced-motion handling.
 - README and architecture documentation updated for the new module and script order.
 
