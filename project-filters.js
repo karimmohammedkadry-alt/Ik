@@ -6,6 +6,19 @@
   const projectSort = document.querySelector("#project-sort");
   const resultCount = document.querySelector("#project-result-count");
   const projectCards = [...document.querySelectorAll(".project[data-category]")];
+  if (!projectGrid || !projectCards.length) return;
+
+  const originalOrder = new Map(projectCards.map((card, index) => [card, index]));
+  let activeFilter = "all";
+  let emptyState = null;
+
+  const normalizeSearch = (value) =>
+    String(value)
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+
   const projectRegistry = window.PORTFOLIO_PROJECTS || {};
   const searchIndex = new Map(projectCards.map((card) => {
     const caseLink = card.querySelector('a[href*="project.html?id="]');
@@ -21,19 +34,6 @@
     ].filter(Boolean).join(" ");
     return [card, normalizeSearch(card.textContent + " " + searchableDetails)];
   }));
-
-  if (!projectGrid || !projectCards.length) return;
-
-  const originalOrder = new Map(projectCards.map((card, index) => [card, index]));
-  let activeFilter = "all";
-  let emptyState = null;
-
-  const normalizeSearch = (value) =>
-    String(value)
-      .toLocaleLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .trim();
 
   const syncFilterButtons = () => {
     filterButtons.forEach((button) => {
