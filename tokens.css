@@ -1,0 +1,12 @@
+/* Shared design tokens for all portfolio pages. Page styles may override semantic aliases for a specific layout. */
+:root{
+  --color-white:#fff;
+  --color-ink:#111318;
+  --color-blue:#245bff;
+  --color-soft:#f4f6fa;
+  --color-grey:#6b7280;
+  --color-muted:#606875;
+  --color-line:#e4e7ed;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
