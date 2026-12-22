@@ -6,7 +6,7 @@
     ["HTML", "CSS", "JavaScript", "Responsive UI"],
     ["React", "Vite", "Node.js", "SQL", "Supabase", "GitHub"],
     ["Figma", "Canva", "Photoshop", "Premiere Pro", "Excel", "PowerPoint"],
-    ["AI", "Prompting", "Research", "Debugging", "Documentation"]
+    ["AI", "Prompting", "Research", "Debugging"]
   ];
   const search = document.querySelector("#project-search");
   const work = document.querySelector("#work");
@@ -19,11 +19,18 @@
     ...(project.features || [])
   ].filter(Boolean).join(" ").toLocaleLowerCase()).join(" ");
 
-  const skills = [...document.querySelectorAll("#skills .skill")];
+  const matchesSkill = (skill) => {
+    const escaped = skill.toLocaleLowerCase().replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  const skills = [...document.querySelectorAll("#skills .skill")];
   skills.forEach((card, index) => {
     const matching = groups[index].filter((skill) =>
       searchableText.includes(skill.toLocaleLowerCase())
-    );
+    );");
+    return new RegExp("(^|[^a-z0-9])" + escaped + "($|[^a-z0-9])", "i").test(searchableText);
+  };
+
+  const skills = [...document.querySelectorAll("#skills .skill")];
+  skills.forEach((card, index) => {
+    const matching = groups[index].filter(matchesSkill);
     if (!matching.length) return;
     const explorer = document.createElement("div");
     explorer.className = "skill-project-links";
