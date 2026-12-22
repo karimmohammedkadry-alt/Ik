@@ -9,7 +9,7 @@ Browser
 ├── index.html
 │   ├── tokens.css → styles.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-filters.js → project-quick-view.js → contact.js
+│       → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
 ├── project.html
 │   ├── tokens.css → styles.css → project.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
@@ -34,6 +34,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
+| `skills-explorer.js` | Interactive skill tags that search related projects |
 | `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
 | `contact.js` | Contact validation and local `mailto:` composition |
 | `project.html` | Reusable case-study document shell |
