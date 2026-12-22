@@ -1,5 +1,25 @@
-const menuButton=document.querySelector(".menu-toggle");const nav=document.querySelector(".nav");
-if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close menu":"Open menu")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));document.addEventListener("keydown",event=>{if(event.key==="Escape"){nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}})}
+/* Accessible responsive navigation */
+const menuButton=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".nav");
+if(menuButton&&nav){
+ const setMenu=(open,{restoreFocus=false}={})=>{
+  nav.classList.toggle("open",open);
+  menuButton.setAttribute("aria-expanded",String(open));
+  menuButton.setAttribute("aria-label",open?"Close menu":"Open menu");
+  if(open){
+   const firstLink=nav.querySelector("a,button");
+   if(firstLink&&window.matchMedia("(max-width: 700px)").matches)firstLink.focus();
+  }else if(restoreFocus)menuButton.focus();
+ };
+ menuButton.addEventListener("click",()=>setMenu(menuButton.getAttribute("aria-expanded")!=="true"));
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setMenu(false)));
+ document.addEventListener("click",event=>{
+  if(nav.classList.contains("open")&&!nav.contains(event.target)&&!menuButton.contains(event.target))setMenu(false);
+ });
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&nav.classList.contains("open"))setMenu(false,{restoreFocus:true});
+ });
+}
 const projects={
 "flora-fashion":{name:"Flora Fashion",type:"Fashion e-commerce storefront",summary:"A fashion storefront and connected administration experience, structured as separate storefront and dashboard areas.",overview:"The repository documents a multi-part commerce project with a customer-facing storefront, an administration dashboard, shared frontend utilities, and backend integration folders.",purpose:"The project is designed to present fashion products online and support store operations through a dedicated dashboard. The exact live production configuration should be checked separately.",frontend:"HTML, CSS, JavaScript; Flutter admin app",backend:"Supabase schema, policies and Edge Functions; Firebase folder reserved for server-side integration",status:"Repository documentation reviewed; production integrations require environment setup",languages:["HTML","CSS","JavaScript","Dart","SQL"],frameworks:["Flutter (Admin App)"],tools:["Supabase","Firebase (reserved integration)","GitHub","Vercel"],features:["Separate storefront and admin dashboard folders","Product and image asset structure","Shared frontend utilities","Supabase schema, security policies, storage policies and Edge Functions","Flutter-based admin application"],notes:"The repository README documents the architecture and deployment assumptions. Firebase is described as a reserved integration area; do not interpret that as proof of an active Firebase service. No framework is claimed for the storefront because the README describes plain HTML/CSS/JS." ,live:"https://flora-fashion-hijab.vercel.app",repo:"https://github.com/karimmohammedkadry-alt/flora-fashion-hijab",image:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Fflora-fashion-hijab.vercel.app?w=1800"},
 "codex-app-store":{name:"CODEX App Store",type:"Application marketplace / web app",summary:"A multi-page app marketplace with authentication, application listings, details, and administrator workflows.",overview:"The repository README describes a Vite-powered multi-page storefront backed by Supabase Auth, PostgreSQL and Storage. It supports application records and downloadable EXE/APK assets.",purpose:"The product concept centralizes browsing and managing downloadable applications, with distinct customer and administrator experiences.",frontend:"Vite + JavaScript",backend:"Supabase Auth, PostgreSQL, Storage and Edge Functions",status:"README documents V12/V13 capabilities and deployment requirements",languages:["JavaScript","SQL","HTML","CSS"],frameworks:["Vite","Supabase JS"],tools:["Supabase","TUS resumable uploads","GitHub","Vercel"],features:["Sign in and account creation","Search, categories and recently updated apps","Application details with EXE/APK metadata","Admin management of apps and users","Upload progress, retry and resumable large-file uploads","RLS and Storage policies"],notes:"The repository package.json lists Vite and Supabase JS without React. Large uploads depend on the Supabase Storage project file-size limits and configured Edge Functions.",live:"https://github.com/karimmohammedkadry-alt/CODEX-STORE",repo:"https://github.com/karimmohammedkadry-alt/CODEX-STORE",image:"https://opengraph.githubassets.com/1/karimmohammedkadry-alt/CODEX-STORE"},
@@ -21,7 +41,7 @@ document.querySelector("#case-kicker").textContent="CASE STUDY / "+p.type.toUppe
 document.querySelector("#case-title").innerHTML=p.name.replace(/&/g,"&amp;")+"<span class='blue'>.</span>";
 for(const [id,key] of [["case-summary","summary"],["case-overview","overview"],["case-purpose","purpose"],["case-type","type"],["case-frontend","frontend"],["case-backend","backend"],["case-status","status"],["case-notes","notes"]])document.getElementById(id).textContent=p[key]||"Not documented";
 document.querySelector("#case-live").href=p.live;document.querySelector("#case-repo").hidden=!p.repo;if(p.repo)document.querySelector("#case-repo").href=p.repo;
-const image=document.querySelector("#case-image");image.src=p.image;image.alt=p.name+" project preview";
+const image=document.querySelector("#case-image");image.src=p.image;image.alt=p.name+" project preview";image.addEventListener("error",()=>{image.hidden=true;const label=document.querySelector("#case-image-label");if(label)label.textContent="PROJECT PREVIEW UNAVAILABLE";},{once:true});
 for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
 const features=document.querySelector("#case-features");(p.features||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;features.append(li)});
 }
@@ -52,9 +72,9 @@ if(p){
  const index=projectOrder.indexOf(id);
  const setProjectLink=(nodeId,otherId,labelKey)=>{
   const node=document.getElementById(nodeId);if(!node)return;
-  if(otherId<0||otherId>=projectOrder.length){node.setAttribute("aria-disabled","true");node.querySelector("span").textContent="End of collection";return;}
+  if(otherId<0||otherId>=projectOrder.length){node.setAttribute("aria-disabled","true");node.removeAttribute("href");node.setAttribute("tabindex","-1");node.querySelector("span").textContent="End of collection";return;}
   const other=projects[projectOrder[otherId]];
-  node.href="project.html?id="+encodeURIComponent(projectOrder[otherId]);
+  node.removeAttribute("aria-disabled");node.removeAttribute("tabindex");node.href="project.html?id="+encodeURIComponent(projectOrder[otherId]);
   node.querySelector("span").textContent=other.name;
  };
  setProjectLink("case-previous",index-1,"previous");
