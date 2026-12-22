@@ -1,4 +1,4 @@
-/* Shared page-level scroll motion, active navigation, and footer year. */
+/* Shared scroll orchestration: progress, restrained hero depth, and active-section state. */
 (() => {
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -7,22 +7,26 @@
   const progress = document.querySelector(".progress");
   const hero = document.querySelector(".hero");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(pointer: fine)");
   let scheduled = false;
 
   const updateScrollState = () => {
     scheduled = false;
-    const maxScroll = root.scrollHeight - window.innerHeight;
-    const percentage = maxScroll > 0
-      ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100))
+    const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+    const percentage = maxScroll
+      ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
       : 0;
 
-    if (progress) {
-      progress.style.transform = `scaleX(${percentage / 100})`;
-    }
+    if (progress) progress.style.transform = `scaleX(${percentage})`;
 
-    if (hero && !reducedMotion.matches) {
-      const heroDistance = Math.max(0, Math.min(window.scrollY, hero.offsetHeight));
-      hero.style.setProperty("--hero-scroll-offset", `${(heroDistance * 0.1).toFixed(1)}px`);
+    // Keep pointer/touch devices free from scroll-linked hero work.
+    if (hero) {
+      if (!reducedMotion.matches && finePointer.matches) {
+        const distance = Math.max(0, Math.min(window.scrollY, hero.offsetHeight));
+        hero.style.setProperty("--hero-scroll-offset", `${(distance * 0.075).toFixed(1)}px`);
+      } else {
+        hero.style.removeProperty("--hero-scroll-offset");
+      }
     }
   };
 
@@ -34,29 +38,33 @@
 
   if (progress || hero) {
     window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-    window.addEventListener("resize", requestScrollUpdate);
+    window.addEventListener("resize", requestScrollUpdate, { passive: true });
+    reducedMotion.addEventListener?.("change", requestScrollUpdate);
+    finePointer.addEventListener?.("change", requestScrollUpdate);
     updateScrollState();
   }
 
   const sectionLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const pageSections = sectionLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  const linkedSections = sectionLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+    .filter((item) => item.section);
 
-  if ("IntersectionObserver" in window && pageSections.length) {
-    const activeSectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          sectionLinks.forEach((link) => {
-            const active = link.getAttribute("href") === "#" + entry.target.id;
-            if (active) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
+  if ("IntersectionObserver" in window && linkedSections.length) {
+    const activeSectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeItem = linkedSections.find((item) => item.section === entry.target);
+        if (!activeItem) return;
+
+        linkedSections.forEach(({ link, section }) => {
+          const active = section === entry.target;
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+          section.classList.toggle("is-current-section", active);
         });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
-    );
-    pageSections.forEach((section) => activeSectionObserver.observe(section));
+      });
+    }, { rootMargin: "-28% 0px -58% 0px", threshold: 0 });
+
+    linkedSections.forEach(({ section }) => activeSectionObserver.observe(section));
   }
 })();
