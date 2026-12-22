@@ -21,3 +21,21 @@
   .case-process{grid-template-columns:1fr}
   .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Stage 2 — complete case-study dark-theme contrast and surface consistency. */
+:root[data-theme="dark"] .case-cover{background:#202630;border-color:var(--line)}
+:root[data-theme="dark"] .case-cover span{background:#191e27;color:#f3f5f8;border:1px solid #394353}
+:root[data-theme="dark"] .case-overview-copy p,
+:root[data-theme="dark"] .case-note,
+:root[data-theme="dark"] .process-grid p{color:#c0c8d5}
+:root[data-theme="dark"] .case-stack-grid article,
+:root[data-theme="dark"] .feature-list li,
+:root[data-theme="dark"] .process-grid article{background:#191e27;border:1px solid #303a49}
+:root[data-theme="dark"] .tag-list span{background:#252d3a;color:#f0f3f8;border-color:#3a4556}
+:root[data-theme="dark"] .case-facts,
+:root[data-theme="dark"] .case-facts article,
+:root[data-theme="dark"] .case-pagination{border-color:var(--line)}
+:root[data-theme="dark"] .case-pagination a:hover strong{color:#9db5ff}
+@media(prefers-reduced-motion:reduce){
+  .case-pagination a:hover strong{color:inherit}
+}
