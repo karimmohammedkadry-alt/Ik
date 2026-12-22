@@ -16,7 +16,7 @@
     } else {
       window.addEventListener(
         "load",
-        () => window.setTimeout(dismissLoader, 180),
+        () => window.setTimeout(dismissLoader, 260),
         { once: true }
       );
     }
