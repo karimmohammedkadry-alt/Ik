@@ -328,7 +328,7 @@ html{scroll-padding-top:clamp(76px,9vh,104px);scroll-behavior:smooth}
 
 
 /* Skeleton loading screen — branded content placeholders, not a blocking spinner. */
-.skeleton-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:flex-start;padding:0 max(24px,calc((100vw - 1240px)/2));background:var(--white);color:var(--ink);opacity:1;visibility:visible;transition:opacity .55s var(--ease-editorial),visibility .55s}
+.skeleton-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 max(24px,calc((100vw - 1240px)/2));background:var(--white);color:var(--ink);opacity:1;visibility:visible;transition:opacity .55s var(--ease-editorial),visibility .55s}
 .skeleton-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .skeleton-topbar{height:88px;display:flex;align-items:center;gap:34px;border-bottom:1px solid var(--line)}
 .skeleton-brand{font:700 34px var(--display);letter-spacing:-3px;color:var(--ink)}
