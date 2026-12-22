@@ -22,7 +22,7 @@ const demoIframe=document.querySelector("#case-demo-iframe");
 if(!isRepositoryUrl(p.live)&&/^https:\/\//i.test(p.live)){
  demoSection.hidden=false;
  demoButton.addEventListener("click",()=>{
-  if(!demoIframe.src)demoIframe.src=p.live;
+  demoIframe.src=p.live;
   demoFrame.hidden=false;
   demoButton.textContent="Reload interactive preview";
  });
