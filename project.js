@@ -15,6 +15,18 @@ const repoLink=document.querySelector("#case-repo");
 const isRepositoryUrl=(value)=>{try{return new URL(value).hostname==="github.com"}catch{return false}};
 liveLink.href=p.live;
 liveLink.querySelector("span").textContent="↗";
+const demoSection=document.querySelector("#case-demo");
+const demoButton=document.querySelector("#load-demo");
+const demoFrame=document.querySelector("#case-demo-frame");
+const demoIframe=document.querySelector("#case-demo-iframe");
+if(!isRepositoryUrl(p.live)&&/^https:\/\//i.test(p.live)){
+ demoSection.hidden=false;
+ demoButton.addEventListener("click",()=>{
+  if(!demoIframe.src)demoIframe.src=p.live;
+  demoFrame.hidden=false;
+  demoButton.textContent="Reload interactive preview";
+ });
+}
 liveLink.firstChild.textContent=isRepositoryUrl(p.live)?"View project repository ":"View live project ";
 repoLink.hidden=!p.repo||p.repo===p.live;
 if(p.repo)repoLink.href=p.repo;
