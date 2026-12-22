@@ -14,3 +14,38 @@ const progress=document.querySelector(".progress");const updateProgress=()=>{if(
 const filterButtons=[...document.querySelectorAll(".filter-btn")];const projectCards=[...document.querySelectorAll(".project[data-category]")];
 filterButtons.forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});projectCards.forEach(card=>{card.hidden=filter!=="all"&&card.dataset.category!==filter})}));
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav?.classList.contains("open")){nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false")}});
+
+/* Navigation resilience and current-section feedback */
+if(menuButton&&nav){
+  document.addEventListener("click",event=>{
+    if(nav.classList.contains("open")&&!nav.contains(event.target)&&!menuButton.contains(event.target)){
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded","false");
+      menuButton.setAttribute("aria-label","Open menu");
+    }
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&nav.classList.contains("open")){
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded","false");
+      menuButton.setAttribute("aria-label","Open menu");
+      menuButton.focus();
+    }
+  });
+}
+const sectionLinks=[...document.querySelectorAll('.nav a[href^="#"]')];
+const pageSections=sectionLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver"in window&&pageSections.length){
+  const activeSectionObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        sectionLinks.forEach(link=>{
+          const active=link.getAttribute("href")==="#"+entry.target.id;
+          if(active)link.setAttribute("aria-current","location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+    });
+  },{rootMargin:"-25% 0px -60% 0px",threshold:0});
+  pageSections.forEach(section=>activeSectionObserver.observe(section));
+}
