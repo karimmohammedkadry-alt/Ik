@@ -7,18 +7,18 @@ The portfolio is a static, multi-page website. It has no required server runtime
 ```text
 Browser
   ├── index.html
-  │    ├── styles.css
+  │    ├── tokens.css\n│    ├── styles.css
   │    ├── theme.js
   │    └── script.js
   │
   ├── project.html
-  │    ├── project.css
+  │    ├── tokens.css\n│    ├── project.css
   │    ├── theme.js
   │    ├── project-data.js
   │    └── project.js
   │
   └── cv.html
-       ├── cv.css
+       ├── tokens.css\n       └── cv.css
        └── theme.js
 ```
 
@@ -26,7 +26,7 @@ Browser
 
 | File | Responsibility |
 |---|---|
-| `index.html` | Main page structure, content, project cards, CV and contact sections |
+| `index.html` | Main page structure, content, project cards, CV and contact sections |\n| `tokens.css` | Shared color and typography tokens loaded before page-specific styles |
 | `styles.css` | Main-page visual system, component styling, responsive behavior, dark theme, and motion preferences |
 | `script.js` | Main-page interactions such as mobile navigation, project search/filter/sort, scroll effects, and email preparation |
 | `theme.js` | Shared theme initialization, persistence, and toggle state |
