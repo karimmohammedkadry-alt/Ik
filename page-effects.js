@@ -1,5 +1,7 @@
 /* Shared page loader, reveal-on-scroll, and project image states. */
 (() => {
+  // Progressive enhancement: content remains visible if scripts or observers are unavailable.
+  document.documentElement.classList.add("has-js");
   const loader = document.querySelector(".site-loader");
   let loaderDismissed = false;
 
