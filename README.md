@@ -84,8 +84,8 @@ A local HTTP server is recommended for consistent browser behavior.
 - Athar's technical stack remains unverified until its source implementation is identified.
 - Several project preview images rely on external preview services and may fail independently of this repository.
 - The contact form uses `mailto:`; it is not a backend form and does not send or store messages itself.
-- The embedded live project preview is available on eligible HTTPS project pages and loads only after a visitor clicks; some hosts may block iframe embedding. The AI assistant is not implemented.
-- Source-backed image galleries are available for CODEX App Store (brand mark), Flora Fashion, Velora, WATER, Arkan Real Estate, Roua, and Doco. Original image files were not found in the checked repositories for CODEX App Store, ShopFlow, and LUMORA; the Athar repository could not be located. Those projects must not be filled with invented screenshots.
+- The embedded live project preview is available on eligible HTTPS project pages and loads only after a visitor clicks; some hosts may block iframe embedding. ShopFlow's documented demo URL is `https://shopflow-codex-7d26.vercel.app/`. The AI assistant is not implemented.
+- Source-backed galleries currently reference 72 original image files across CODEX App Store (brand mark), Flora Fashion, Velora, WATER, Arkan Real Estate, Roua, and Doco. The gallery URLs were cross-checked against the source repositories' file trees. Original image files were not found in the checked repositories for CODEX App Store, ShopFlow, and LUMORA; the Athar repository could not be located. Those projects must not be filled with invented screenshots.
 
 ## Maintenance checklist
 
