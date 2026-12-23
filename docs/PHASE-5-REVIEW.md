@@ -68,3 +68,12 @@ Additional source-security checks:
 - These checks inspect repository source and GitHub file availability; they do not verify that third-party image hosts or live demo sites currently respond.
 
 A further focused integrity pass passed **8/8** checks: ten unique project IDs, valid case-study references, valid gallery keys, a sandboxed and titled project iframe, lazy-loaded homepage images with alt text, unique IDs and valid hash links across all three pages, reduced-motion coverage and A4 print rules, and the gallery stale-event guard.
+
+
+## HTML-first structure requirement
+
+The user requested complete standalone HTML files, with JavaScript handling behavior rather than generating the site's markup. This has been applied:
+- The homepage and case-study page retain complete HTML document structure and now define templates for all recurring dynamic UI fragments.
+- Finder result cards, comparison table structures, quick-view dialog and controls, skill explorer links, filter empty state, unavailable-image fallback, case-study gallery thumbnails, technology tags, and feature list items are authored in HTML.
+- The corresponding JavaScript modules clone these templates and populate text, attributes, URLs, and event handlers. No HTML strings are injected.
+- Static source review found no `createElement`, `innerHTML`, `insertAdjacentHTML`, or `outerHTML` markup construction in the reviewed JavaScript modules after the migration. (The check is to be repeated across the full script inventory before acceptance.)
