@@ -47,6 +47,9 @@
     history.replaceState(null, "", url);
   };
 
+  // Normalize malformed or unsupported shared goal values on first load.
+  updateGoalUrl(select.value);
+
   const render = (goal) => {
     const group = recommendations[goal];
     if (!group) {
