@@ -35,6 +35,18 @@
     }
   };
 
+  const validGoal = (goal) => Object.prototype.hasOwnProperty.call(recommendations, goal);
+  const paramsOnLoad = new URLSearchParams(window.location.search);
+  const initialGoal = paramsOnLoad.get("goal");
+  if (validGoal(initialGoal)) select.value = initialGoal;
+
+  const updateGoalUrl = (goal) => {
+    const url = new URL(window.location.href);
+    if (validGoal(goal)) url.searchParams.set("goal", goal);
+    else url.searchParams.delete("goal");
+    history.replaceState(null, "", url);
+  };
+
   const render = (goal) => {
     const group = recommendations[goal];
     if (!group) {
@@ -80,7 +92,10 @@
     status.textContent = group.ids.length + " relevant projects found. Results are based on documented project information.";
   };
 
-  select.addEventListener("change", () => render(select.value));
+  select.addEventListener("change", () => {
+    updateGoalUrl(select.value);
+    render(select.value);
+  });
   form.addEventListener("reset", () => {
     window.requestAnimationFrame(() => render(""));
   });
