@@ -45,8 +45,9 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `project-data.js` | Project registry and case-study narrative data |
 | `project-gallery-data.js` | Verified source-repository image assets for project galleries |
 | `project.js` | Populates the static case-study shell and HTML templates; handles gallery interactions, preview dialog, optional live embed, and previous/next navigation |
-| `cv.html` | CV content and print action |
+| `cv.html` | CV content and semantic print control |
 | `cv.css` | CV screen and print styles |
+| `cv-print.js` | Connects the CV print control to the browser print dialog |
 
 ## 3. Case-study data contract
 
