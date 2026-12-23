@@ -9,7 +9,7 @@ Browser
 ├── index.html
 │   ├── tokens.css → styles.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
+│       → project-finder.js → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
 ├── project.html
 │   ├── tokens.css → styles.css → project.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
@@ -33,6 +33,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `page-effects.js` | Branded skeleton loading screen lifecycle, reveal-on-scroll, project image states, and case-study image fallback |
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
+| `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
 | `skills-explorer.js` | Interactive skill tags that search related projects |
 | `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
@@ -77,7 +78,7 @@ When adding a project:
 ## 4. State and behavior
 
 - Theme preference is stored under `karim-portfolio-theme`; system preference is the fallback when no saved choice exists.
-- Project discovery is client-side and operates on the project cards already in the page.
+- Project discovery and the project finder run client-side; the finder uses a curated, evidence-led mapping and does not transmit visitor choices.
 - Contact form validation is browser-native. Submission prepares a `mailto:` URL; no message database or server endpoint is configured.
 - The `id` query parameter selects the case-study registry entry.
 - Project galleries reference image assets in the corresponding public source repositories; they are selected assets, not claims of full-page screenshots.
@@ -102,7 +103,14 @@ When adding a project:
 - Run syntax and static consistency checks after each refactor.
 - Verify the actual browser experience before claiming visual correctness.
 
-## 7. Future architecture direction
+## 7. Phase 4 smart features
+
+- project-finder.js maps a visitor-selected goal to a curated set of project IDs in the verified project registry.
+- It creates result cards using text nodes and internal case-study URLs; no user input is sent to a server.
+- It is a deterministic recommendation helper, not an AI assistant. No tracking, account, API key, or external service is used.
+- Keep recommendation groups aligned with evidence in project-data.js; do not add unverified claims to improve match coverage.
+
+## 8. Future architecture direction
 
 This is a possible later structure, not a description of files already implemented:
 
