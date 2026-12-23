@@ -9,7 +9,7 @@ Browser
 ├── index.html
 │   ├── tokens.css → styles.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-finder.js → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
+│       → project-finder.js → project-compare.js → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
 ├── project.html
 │   ├── tokens.css → styles.css → project.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
@@ -34,7 +34,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
-| `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
+| `project-compare.js` | Compares up to three recommended projects using documented registry fields; no data leaves the browser. |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
 | `skills-explorer.js` | Interactive skill tags that search related projects |
 | `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
@@ -110,6 +110,8 @@ When adding a project:
 - It creates result cards using text nodes and internal case-study URLs; no user input is sent to a server.
 - It is a deterministic recommendation helper, not an AI assistant. No tracking, account, API key, or external service is used.
 - Keep recommendation groups aligned with evidence in project-data.js; do not add unverified claims to improve match coverage.
+
+- `project-compare.js` lets visitors compare up to three currently recommended projects across type, frontend, backend, and documented status. It reads only `window.PORTFOLIO_PROJECTS` and creates table content with `textContent`.
 
 ## 8. Future architecture direction
 
