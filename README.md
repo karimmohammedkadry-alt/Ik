@@ -64,7 +64,7 @@ Deferred scripts load in this order:
 11. `contact.js` — form validation and local email composition.
 
 ### Project case studies
-`project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides an evidence-led project finder, interactive skill-to-project links, quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state.
+`project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides an evidence-led project finder, interactive skill-to-project links, quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state, and a local project brief builder that never transmits visitor input.
 
 ### CV
 `cv.html` is a standalone print-ready page. Use the browser's **Print / Save as PDF** action to create a PDF. Print styles live in `cv.css`.
