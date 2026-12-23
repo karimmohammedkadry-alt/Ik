@@ -11,6 +11,7 @@
   const originalOrder = new Map(projectCards.map((card, index) => [card, index]));
   let activeFilter = "all";
   let emptyState = null;
+  const emptyTemplate = document.querySelector("#project-empty-template");
   const urlParams = new URLSearchParams(location.search);
   const requestedFilter = urlParams.get("category");
   if (requestedFilter && filterButtons.some((button) => button.dataset.filter === requestedFilter)) {
@@ -101,18 +102,9 @@
     }
 
     if (visibleCards.length === 0) {
-      if (!emptyState) {
-        emptyState = document.createElement("div");
-        emptyState.className = "project-empty";
-        const title = document.createElement("strong");
-        title.textContent = "No projects found";
-        const message = document.createElement("span");
-        message.textContent = "Try another search or reset the filters.";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Clear search & filters";
-        button.addEventListener("click", clearDiscovery);
-        emptyState.append(title, message, button);
+      if (!emptyState && emptyTemplate) {
+        emptyState = emptyTemplate.content.firstElementChild.cloneNode(true);
+        emptyState.querySelector("button").addEventListener("click", clearDiscovery);
       }
       projectGrid.append(emptyState);
     } else if (emptyState) {
