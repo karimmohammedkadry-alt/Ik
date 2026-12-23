@@ -751,3 +751,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 
 /* Progressive enhancement: keep primary content readable when JavaScript is unavailable. */
 html:not(.has-js) .reveal{opacity:1;transform:none;filter:none;}
+
+
+/* The skeleton loader is progressive enhancement, never a no-JavaScript page blocker. */
+.site-loader{display:none;}
+.has-js .site-loader{display:flex;}
