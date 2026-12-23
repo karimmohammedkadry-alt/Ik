@@ -91,3 +91,11 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - The feature makes no fetch/XHR requests and uses no cookies, local storage, analytics, or AI service.
 - Contact handoff only assigns the generated text to the existing message field; it does not submit the contact form.
 - Real-browser validation, clipboard permission behavior, keyboard/screen-reader checks, and responsive/dark-theme acceptance remain outstanding.
+
+
+## Follow-up consistency fix: reset finder URL state
+
+- Resetting the Project Finder now removes the stale goal query parameter as well as clearing the visible results.
+- This keeps the address bar consistent with the reset interface; the comparison module continues to prune now-hidden project selections.
+- Static review confirms the reset callback clears the URL state before rendering the empty state.
+- Browser Back/Forward behavior and full browser acceptance remain outstanding.
