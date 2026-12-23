@@ -142,3 +142,6 @@ Adopt it incrementally only when it improves maintainability and the site remain
 
 
 Project Finder URL state is normalized against the supported goal list at startup. If a goal change removes comparison entries, the comparison module prunes them from memory and the share URL, then announces the number removed through the visible finder status region.
+
+
+The project comparison table includes a screen-reader caption. Its horizontally scrollable wrapper is a named, keyboard-focusable region with a visible focus indicator for narrow-screen navigation.
