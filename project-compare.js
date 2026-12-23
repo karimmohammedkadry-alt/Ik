@@ -155,9 +155,22 @@
 
   const observer = new MutationObserver(() => {
     const visibleIds = new Set(Array.from(results.querySelectorAll("[data-compare-id]")).map((button) => button.dataset.compareId));
-    let changed = false;
-    Array.from(selected).forEach((id) => { if (!visibleIds.has(id)) { selected.delete(id); changed = true; } });
-    if (changed) { renderComparison(); syncShareUrl(); }
+    let removedCount = 0;
+    Array.from(selected).forEach((id) => {
+      if (!visibleIds.has(id)) {
+        selected.delete(id);
+        removedCount += 1;
+      }
+    });
+    if (removedCount) {
+      renderComparison();
+      syncShareUrl();
+      if (finderStatus) {
+        finderStatus.textContent = removedCount + (removedCount === 1
+          ? " comparison selection was removed because it isn't in the current results."
+          : " comparison selections were removed because they aren't in the current results.");
+      }
+    }
     syncButtons();
   });
   observer.observe(results, { childList: true, subtree: true });
