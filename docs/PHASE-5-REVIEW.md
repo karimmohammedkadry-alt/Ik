@@ -89,3 +89,14 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - The public GitHub Pages URL could not be fetched by the available web preview, so publication and live rendering are unverified. No browser automation, GUI session, or device testing was available. No Vercel build or deployment was started.
 
 - A final scan found **zero HTML-like string fragments** across all 15 JavaScript files, confirming that no HTML markup strings are being assembled in JavaScript.
+
+
+## Progressive enhancement and dialog accessibility
+
+- Fixed the no-JavaScript experience: reveal elements remain visible when JavaScript is disabled, instead of staying at `opacity: 0`.
+- The skeleton loader is now hidden by default and shown only after the page enhancement script adds `html.has-js`. A missing/disabled JavaScript runtime can no longer leave a permanent loading overlay covering the page.
+- The quick-view button template now declares `aria-haspopup="dialog"` and `aria-controls="project-quick-dialog"`.
+- Quick View now explicitly focuses its Close control when opened and restores focus to the invoking card button when closed by Escape, Close, or backdrop. If a visitor chooses a technology tag, focus is instead restored to the project search field after the dialog closes.
+- Follow-up source QA passed **6/6** checks covering no-JS visibility, loader gating, HTML dialog relationship, native project preview dialog, and balanced CSS braces. All three HTML pages still have unique IDs and resolved in-page hash targets.
+- The complete JavaScript syntax and HTML-markup-construction scan was repeated: **15/15** files parse and **15/15** contain no HTML markup construction APIs.
+- These remain source-level checks; they do not replace browser keyboard testing, visual regression checks, or real device acceptance.
