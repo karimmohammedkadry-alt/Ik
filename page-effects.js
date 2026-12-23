@@ -108,12 +108,4 @@
     projectImages.forEach(prepareImage);
   }
 
-  const caseImage = document.querySelector("#case-image");
-  if (caseImage) {
-    caseImage.addEventListener("error", () => {
-      caseImage.hidden = true;
-      const label = document.querySelector("#case-image-label");
-      if (label) label.textContent = "PROJECT PREVIEW UNAVAILABLE";
-    }, { once: true });
-  }
 })();
