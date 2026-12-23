@@ -34,6 +34,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
+| `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
 | `skills-explorer.js` | Interactive skill tags that search related projects |
 | `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
