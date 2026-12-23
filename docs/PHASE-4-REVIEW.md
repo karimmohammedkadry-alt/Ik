@@ -1,6 +1,6 @@
 # Phase 4 — Smart Features
 
-**Status: two features implemented; phase remains in progress.**
+**Status: three features implemented; phase remains in progress.**
 
 ## Scope
 
@@ -56,3 +56,20 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - Table labels and cell values are inserted with `textContent` rather than HTML parsing.
 - The comparison panel remains hidden until at least one project is selected.
 - Real-browser interaction, screen-reader, responsive, and dark-theme acceptance remains outstanding.
+
+
+## Implemented: shareable discovery state
+
+- The selected Project Finder goal is represented by the `goal` query parameter.
+- Up to three selected comparison projects are represented by the `compare` query parameter.
+- Opening a shared URL restores the valid goal and comparison selection, limited to projects currently recommended for that goal.
+- Changing goals removes selections that no longer belong to the active recommendation set.
+- A copy-link control uses the Clipboard API when available and provides the current URL as a manual fallback when clipboard access is unavailable.
+- State is encoded in the URL and browser memory only; no server, analytics, cookies, or local storage are introduced.
+
+## QA notes for shareable state
+
+- Source review confirms goal values are checked against the fixed recommendation map before applying them.
+- Comparison IDs are validated against the currently rendered recommendation buttons and the project registry; the three-project limit remains enforced.
+- Browser history is updated with `replaceState` so each interaction does not flood the Back stack.
+- Real-browser refresh, direct-link restoration, clipboard permissions, and cross-device acceptance remain outstanding.
