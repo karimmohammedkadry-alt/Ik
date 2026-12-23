@@ -756,3 +756,21 @@ html:not(.has-js) .reveal{opacity:1;transform:none;filter:none;}
 /* The skeleton loader is progressive enhancement, never a no-JavaScript page blocker. */
 .site-loader{display:none;}
 .has-js .site-loader{display:flex;}
+
+
+/* Keyboard focus visibility across global and dynamically generated controls. */
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.back-link:focus-visible,
+.text-link:focus-visible,
+.quick-dialog-close:focus-visible,
+.comparison-remove:focus-visible,
+.skill-project-tag:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:3px;
+}
+.project-search input:focus-visible,
+.project-sort-label select:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
