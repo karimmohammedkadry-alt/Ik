@@ -87,3 +87,5 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Verified **6/6** HTML structure assertions: complete homepage and case-study shells, static quick-view dialog, finder/comparison templates, case-study gallery/tag/feature templates, and static title decoration.
 - Verified unique IDs and in-page hash links on `index.html`, `project.html`, and `cv.html`: no duplicates or unresolved hash targets.
 - The public GitHub Pages URL could not be fetched by the available web preview, so publication and live rendering are unverified. No browser automation, GUI session, or device testing was available. No Vercel build or deployment was started.
+
+- A final scan found **zero HTML-like string fragments** across all 15 JavaScript files, confirming that no HTML markup strings are being assembled in JavaScript.
