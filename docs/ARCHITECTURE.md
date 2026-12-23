@@ -112,7 +112,7 @@ When adding a project:
 - It is a deterministic recommendation helper, not an AI assistant. No tracking, account, API key, or external service is used.
 - Keep recommendation groups aligned with evidence in project-data.js; do not add unverified claims to improve match coverage.
 
-- `project-compare.js` lets visitors compare up to three currently recommended projects across type, frontend, backend, and documented status. It reads only `window.PORTFOLIO_PROJECTS`, creates table content with `textContent`, and supports clearing or sharing the current selection. Clearing returns keyboard focus to the available results and announces the action in the visible finder status region.
+- `project-compare.js` lets visitors compare up to three currently recommended projects across type, frontend, backend, and documented status. It reads only `window.PORTFOLIO_PROJECTS`, creates table content with `textContent`, and supports removing individual projects, clearing the full selection, or sharing the current selection. Removing a project returns focus to its recommendation control; clearing returns keyboard focus to the available results and announces the action in the visible finder status region.
 
 - The `goal` and `compare` URL parameters restore the current finder goal and up to three valid comparison IDs. They are validated against the curated recommendation map and current registry; no visitor state is stored server-side.
 - `project-brief.js` composes a plain-text brief in memory and optionally copies it or inserts it into the contact form. It does not transmit or persist those fields.
