@@ -121,3 +121,9 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - The hero pointer-depth interaction now listens for changes to both fine-pointer capability and the reduced-motion preference, including a legacy media-query listener fallback.
 - If reduced motion is enabled or fine-pointer capability is lost while the page is open, pending animation work is cancelled and the inline tilt properties are removed. Pointer movement also guards against zero-size layout bounds.
 - This improves runtime preference responsiveness at source level; verify the behavior by changing OS/browser motion preferences in a real browser before acceptance.
+
+## Latest JavaScript source verification
+
+- Parsed all **16/16** JavaScript modules from the current `main` branch with a JavaScript syntax compilation check; all passed, including the new `cv-print.js` and updated `hero-interaction.js`.
+- Re-scanned all **16/16** modules for HTML markup construction APIs (`createElement`, `insertAdjacentHTML`, `innerHTML =`, and `outerHTML =`) and HTML-like string fragments; none were found.
+- This confirms source syntax and the HTML/behavior separation at the checked revision. It does not execute the modules or replace runtime/browser testing.
