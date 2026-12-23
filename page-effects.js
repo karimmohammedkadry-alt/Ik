@@ -55,6 +55,7 @@
   }
 
   const projectImages = document.querySelectorAll(".project-image img");
+  const imageFallbackTemplate = document.querySelector("#image-fallback-template");
   const prepareImage = (image) => {
     const markLoaded = () => {
       image.classList.add("is-loaded");
@@ -65,12 +66,8 @@
       const frame = image.closest(".project-image");
       if (!frame) return;
       frame.classList.add("has-image-failed");
-      if (!frame.querySelector(".image-fallback")) {
-        const fallback = document.createElement("span");
-        fallback.className = "image-fallback";
-        fallback.setAttribute("aria-hidden", "true");
-        fallback.textContent = "PREVIEW UNAVAILABLE";
-        frame.append(fallback);
+      if (!frame.querySelector(".image-fallback") && imageFallbackTemplate) {
+        frame.append(imageFallbackTemplate.content.firstElementChild.cloneNode(true));
       }
     };
 
