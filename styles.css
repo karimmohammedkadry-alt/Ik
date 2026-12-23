@@ -742,3 +742,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 .finder-comparison-grid thead th{white-space:normal}
 .comparison-remove{display:block;margin:8px 0 0;padding:5px 8px;border:1px solid var(--line);background:transparent;color:var(--grey);font:600 10px var(--display);cursor:pointer}
 .comparison-remove:hover,.comparison-remove:focus-visible{border-color:var(--blue);color:var(--blue);outline-offset:3px}
+
+
+/* Phase 4 — keyboard and screen-reader context for the comparison table */
+.comparison-table-wrap:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.finder-comparison-grid caption{padding:10px 14px;text-align:left;color:var(--grey);font-size:11px}
