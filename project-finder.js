@@ -62,7 +62,13 @@
       link.href = "project.html?id=" + encodeURIComponent(id);
       link.textContent = "Read case study ↗";
       link.setAttribute("aria-label", "Read the " + project.name + " case study");
-      card.append(title, summary, link);
+      const compare = document.createElement("button");
+      compare.type = "button";
+      compare.className = "finder-compare-toggle";
+      compare.dataset.compareId = id;
+      compare.setAttribute("aria-pressed", "false");
+      compare.textContent = "Add to comparison";
+      card.append(title, summary, link, compare);
       fragment.append(card);
     });
 
