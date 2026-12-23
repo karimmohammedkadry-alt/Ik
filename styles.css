@@ -706,6 +706,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 @media(prefers-reduced-motion:reduce){.finder-compare-toggle{transition:none}}
 
 /* Phase 4 — shareable finder and comparison states */
+.comparison-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.comparison-actions .comparison-share{margin:0}
+@media(max-width:520px){.comparison-actions{align-items:stretch}.comparison-actions .finder-compare-toggle{width:100%}}
+
 .comparison-share{margin:16px 0 0}
 
 
