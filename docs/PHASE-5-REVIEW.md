@@ -146,3 +146,10 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Every external link using `target="_blank"` in the three pages includes `rel="noopener"` (25 homepage links, 2 case-study links, and none on the CV page).
 - Compared every local script and stylesheet reference in all three HTML pages against the current recursive repository tree: no missing local assets were found (16 JavaScript files and 4 CSS files in the tree).
 - This is a source/tree integrity check only. It does not verify remote images, external demo availability, or browser rendering.
+
+
+## Documentation and gallery registry cross-check
+
+- Corrected the README repository tree so it lists `docs/PHASE-5-REVIEW.md`, matching the existing Phase 5 documentation link.
+- Rechecked the source-backed gallery registry: all **72** image URLs are unique, and all **7** gallery project IDs exist in the project registry.
+- These checks establish uniqueness and registry consistency only; remote image availability and image rendering still require browser/network verification.
