@@ -51,3 +51,8 @@ No deployment or Vercel build is part of this phase without separate explicit au
 ## Source-level consistency checks
 
 A focused static source check passed **16/16** assertions covering script order, mobile navigation dismissal, Escape focus restoration, media-query compatibility, theme persistence fallback, form validation and handoff, safe text rendering, comparison limits, and CV print rules. These are source-pattern and consistency checks only; they are not JavaScript runtime tests, browser automation, visual QA, or device acceptance.
+
+Additional source-security checks:
+- Reviewed 13 JavaScript modules: no `innerHTML` assignments or dynamic `eval` / `new Function` calls were found.
+- Checked external links opening new tabs: all 24 in `index.html` and both in `project.html` include `noopener` in their `rel` attribute; the CV page has no new-tab links.
+- These checks reduce specific source-level risks but do not constitute a full security audit or runtime penetration test.
