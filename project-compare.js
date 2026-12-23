@@ -65,7 +65,8 @@
     results.querySelectorAll("[data-compare-id]").forEach((button) => {
       const isSelected = selected.has(button.dataset.compareId);
       button.setAttribute("aria-pressed", String(isSelected));
-      button.textContent = isSelected ? "Remove from comparison" : "Add to comparison";
+      const nextLabel = isSelected ? "Remove from comparison" : "Add to comparison";
+      if (button.textContent !== nextLabel) button.textContent = nextLabel;
       button.disabled = !isSelected && selected.size >= 3;
     });
   };
