@@ -138,3 +138,10 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - Made the horizontally scrollable comparison wrapper a named, keyboard-focusable region so keyboard users can reach and scroll the table on narrow screens.
 - Added a visible focus outline to the scroll region.
 - Browser, zoom, and assistive-technology acceptance remain outstanding.
+
+## Finder result-count accuracy refinement
+
+- The Project Finder now counts only recommendations that resolve to an existing project-registry entry.
+- Its live status uses singular/plural wording based on the actual rendered result count, avoiding a misleading count if a registry entry is ever missing.
+- Static source review confirms the count increments only after a project record is found.
+- Real-browser and assistive-technology acceptance remain outstanding.
