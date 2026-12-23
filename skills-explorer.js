@@ -1,4 +1,4 @@
-/* Interactive skill explorer — links verified skill keywords to relevant project discovery. */
+/* Interactive skill explorer. Markup is authored in index.html templates. */
 (() => {
   const registry = window.PORTFOLIO_PROJECTS || {};
   const records = Object.values(registry);
@@ -10,7 +10,9 @@
   ];
   const search = document.querySelector("#project-search");
   const work = document.querySelector("#work");
-  if (!search || !work) return;
+  const explorerTemplate = document.querySelector("#skill-explorer-template");
+  const tagTemplate = document.querySelector("#skill-project-tag-template");
+  if (!search || !work || !explorerTemplate || !tagTemplate) return;
 
   const searchableText = records.map((project) => [
     project.name, project.summary, project.type, project.frontend,
@@ -18,41 +20,28 @@
     ...(project.frameworks || []), ...(project.tools || []),
     ...(project.features || [])
   ].filter(Boolean).join(" ").toLocaleLowerCase()).join(" ");
-
   const searchableTokens = new Set(searchableText.split(/[^a-z0-9+#.]+/).filter(Boolean));
   const matchesSkill = (skill) => {
     const normalized = skill.toLocaleLowerCase().trim();
-    return normalized.includes(" ")
-      ? searchableText.includes(normalized)
-      : searchableTokens.has(normalized);
+    return normalized.includes(" ") ? searchableText.includes(normalized) : searchableTokens.has(normalized);
   };
 
-  const skills = [...document.querySelectorAll("#skills .skill")];
-  skills.forEach((card, index) => {
-    const matching = groups[index].filter(matchesSkill);
+  document.querySelectorAll("#skills .skill").forEach((card, index) => {
+    const matching = (groups[index] || []).filter(matchesSkill);
     if (!matching.length) return;
-    const explorer = document.createElement("div");
-    explorer.className = "skill-project-links";
-    const label = document.createElement("span");
-    label.textContent = "EXPLORE RELATED PROJECTS";
-    const buttons = document.createElement("div");
-    buttons.className = "skill-project-tags";
+    const explorer = explorerTemplate.content.firstElementChild.cloneNode(true);
+    const buttons = explorer.querySelector(".skill-project-tags");
     matching.forEach((skill) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "skill-project-tag";
+      const button = tagTemplate.content.firstElementChild.cloneNode(true);
       button.textContent = skill;
       button.addEventListener("click", () => {
         search.value = skill;
         search.dispatchEvent(new Event("input", { bubbles: true }));
-        work.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-        });
+        work.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         search.focus({ preventScroll: true });
       });
       buttons.append(button);
     });
-    explorer.append(label, buttons);
     card.append(explorer);
   });
 })();
