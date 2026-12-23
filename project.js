@@ -89,8 +89,10 @@ if(galleryItems.length){
  gallerySection.hidden=false;
  const failedGallerySources=new Set();
  const galleryButtons=new Map();
+ let galleryRequest=0;
  const selectGalleryItem=(item,index)=>{
   if(failedGallerySources.has(item.src))return;
+  const request=++galleryRequest;
   const button=galleryButtons.get(item.src);
   setCoverImage(item.src,p.name+" — "+item.label);
   galleryStage.alt=p.name+" — "+item.label;
@@ -103,7 +105,7 @@ if(galleryItems.length){
   expandButton.disabled=false;
   galleryThumbs.querySelectorAll("button").forEach((other)=>other.setAttribute("aria-pressed",String(other===button)));
   galleryStage.onerror=()=>{
-   if(galleryStage.src!==item.src)return;
+   if(request!==galleryRequest||galleryStage.src!==item.src)return;
    failedGallerySources.add(item.src);
    if(button)button.hidden=true;
    const next=galleryItems.find((candidate)=>!failedGallerySources.has(candidate.src));
