@@ -18,6 +18,7 @@ This phase covers project discovery, case studies, source-backed image galleries
 - Source-backed image galleries, expanded image preview dialog, and fallback behavior for unavailable gallery assets.
 - Gallery asset paths checked against their source repositories: 72 references across seven projects. This confirms repository path existence, not successful browser delivery of every image.
 - Case-study preview image fallback is owned by `project.js`; the shared effects module does not install a competing one-shot error handler.
+- Invalid or unknown case-study IDs now show a focused not-found state and hide empty case-study sections instead of rendering a misleading blank template.
 - Optional live demo iframe, loaded only after a visitor action, with a restrictive sandbox that excludes same-origin access.
 - ShopFlow's homepage and case-study links point to its documented demo URL, while its source repository remains a separate link.
 - Interactive skill chips that search the project collection for related technologies and tools, using whole-token matching to avoid false matches such as `AI` inside `GenAI`.
