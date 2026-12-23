@@ -101,15 +101,21 @@
     const id = button.dataset.compareId;
     if (!registry[id]) return;
 
+    const projectName = registry[id].name || "Project";
+    let announcement = "";
     if (selected.has(id)) {
       selected.delete(id);
+      announcement = projectName + " removed from comparison.";
     } else if (selected.size < 3) {
       selected.add(id);
+      announcement = projectName + " added to comparison. " + selected.size + " of 3 selected.";
     } else {
       status.textContent = "You can compare up to three projects at a time. Remove one to add another.";
       panel.hidden = false;
+      if (finderStatus) finderStatus.textContent = "Comparison limit reached. Remove a project before adding another.";
       return;
     }
+    if (finderStatus) finderStatus.textContent = announcement;
     renderComparison();
     syncButtons();
     syncShareUrl();
