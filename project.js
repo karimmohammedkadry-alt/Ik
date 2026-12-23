@@ -49,7 +49,6 @@ const expandButton=document.querySelector("#preview-expand");
 const previewDialog=document.querySelector("#preview-dialog");
 const dialogImage=document.querySelector("#preview-dialog-image");
 const closePreview=()=>{if(previewDialog.open)previewDialog.close();expandButton.focus();};
-let currentPreviewSrc=p.image;
 let coverImageRequest=0;
 const markImageAvailable=(src)=>{
  image.hidden=false;
@@ -62,7 +61,6 @@ const markImageAvailable=(src)=>{
 };
 const setCoverImage=(src,alt)=>{
  const request=++coverImageRequest;
- currentPreviewSrc=src;
  image.hidden=false;
  image.alt=alt;
  image.onload=()=>{if(request===coverImageRequest)markImageAvailable(src);};
