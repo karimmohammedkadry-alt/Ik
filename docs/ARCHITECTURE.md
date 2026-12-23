@@ -9,7 +9,7 @@ Browser
 ├── index.html
 │   ├── tokens.css → styles.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
-│       → project-finder.js → project-compare.js → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
+│       → project-finder.js → project-compare.js → project-brief.js → project-filters.js → skills-explorer.js → project-quick-view.js → contact.js
 ├── project.html
 │   ├── tokens.css → styles.css → project.css
 │   └── theme.js → navigation.js → page-effects.js → scroll.js
@@ -34,7 +34,7 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
 | `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
-| `project-compare.js` | Compares up to three recommended projects using documented registry fields; no data leaves the browser. |
+| `project-compare.js` | Compares up to three recommended projects using documented registry fields; no data leaves the browser. |\n| `project-brief.js` | Builds a structured project brief locally and can insert it into the contact form; no network or storage. |
 | `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
 | `skills-explorer.js` | Interactive skill tags that search related projects |
 | `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
@@ -113,7 +113,7 @@ When adding a project:
 
 - `project-compare.js` lets visitors compare up to three currently recommended projects across type, frontend, backend, and documented status. It reads only `window.PORTFOLIO_PROJECTS` and creates table content with `textContent`.
 
-- The `goal` and `compare` URL parameters restore the current finder goal and up to three valid comparison IDs. They are validated against the curated recommendation map and current registry; no visitor state is stored server-side.
+- The `goal` and `compare` URL parameters restore the current finder goal and up to three valid comparison IDs. They are validated against the curated recommendation map and current registry; no visitor state is stored server-side.\n- `project-brief.js` composes a plain-text brief in memory and optionally copies it or inserts it into the contact form. It does not transmit or persist those fields.
 
 ## 8. Future architecture direction
 
