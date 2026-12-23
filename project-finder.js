@@ -19,9 +19,9 @@
       reason: "These repositories document application, account, administration, or workspace foundations. Some workflows are demos or need production configuration."
     },
     business: {
-      title: "Business & brand websites",
-      ids: ["arkan-real-estate", "doco", "flora-fashion", "roua", "athar"],
-      reason: "These examples focus on presenting a brand, service, product, or business. Athar's technical implementation is not yet verified."
+      title: "Brand & presentation websites",
+      ids: ["arkan-real-estate", "doco", "flora-fashion", "water", "athar"],
+      reason: "These examples present a property, restaurant, fashion, streetwear, or architecture concept. Athar's technical implementation is not yet verified."
     },
     visual: {
       title: "Visual & interactive experiences",
