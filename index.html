@@ -9,7 +9,7 @@
 <title>Karim Mohammed — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="styles.css"><script defer src="theme.js"></script><script defer src="navigation.js"></script><script defer src="page-effects.js"></script><script defer src="hero-interaction.js"></script><script defer src="scroll.js"></script><script defer src="project-data.js"></script><script defer src="project-finder.js"></script><script defer src="project-compare.js"></script><script defer src="project-filters.js"></script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="styles.css"><script defer src="theme.js"></script><script defer src="navigation.js"></script><script defer src="page-effects.js"></script><script defer src="hero-interaction.js"></script><script defer src="scroll.js"></script><script defer src="project-data.js"></script><script defer src="project-finder.js"></script><script defer src="project-compare.js"></script><script defer src="project-brief.js"></script><script defer src="project-filters.js"></script>
 <script defer src="skills-explorer.js"></script><script defer src="project-quick-view.js"></script><script defer src="contact.js"></script>
 </head>
 <body>
@@ -83,6 +83,23 @@
 <p class="finder-status" id="project-finder-status" role="status" aria-live="polite">Choose a goal to see relevant projects.</p>
 <div class="finder-results" id="project-finder-results" aria-live="polite"></div>
 <div class="project-comparison" id="project-comparison" hidden><div class="comparison-heading"><h3>Project comparison</h3><p id="project-comparison-status" role="status" aria-live="polite">Choose up to three projects from the recommendations above.</p></div><div id="project-comparison-table" class="comparison-table-wrap"></div><button class="finder-compare-toggle comparison-share" id="project-comparison-share" type="button">Copy share link</button><p class="finder-helper">Comparison uses repository-documented information. “Not verified” or incomplete details are intentionally preserved.</p></div>
+<form class="project-brief-form" id="project-brief-form">
+  <div class="brief-heading"><p class="eyebrow">MAKE THE NEXT STEP CLEAR</p><h3>Build a project brief.</h3><p>Turn a rough idea into a short, structured brief you can review before contacting me.</p></div>
+  <label for="project-brief-type">What are you planning?</label>
+  <select id="project-brief-type" name="type" required><option value="">Choose a project type</option><option>Business or portfolio website</option><option>E-commerce store</option><option>Web app or dashboard</option><option>Landing page</option><option>UI improvement or redesign</option><option>Other digital project</option></select>
+  <label for="project-brief-audience">Who will use it?</label>
+  <input id="project-brief-audience" name="audience" type="text" maxlength="120" placeholder="e.g. customers, students, internal team">
+  <label for="project-brief-needs">What should it help them do?</label>
+  <textarea id="project-brief-needs" name="needs" rows="4" maxlength="900" placeholder="Describe the problem, important pages, or features..." required></textarea>
+  <label for="project-brief-timing">Preferred timing</label>
+  <select id="project-brief-timing" name="timing"><option value="">Not decided yet</option><option>As soon as practical</option><option>Within 2–4 weeks</option><option>Within 1–3 months</option><option>Flexible</option></select>
+  <button class="btn btn-dark" type="submit">Create my brief <span>↗</span></button>
+</form>
+<div class="project-brief-output" id="project-brief-output" hidden>
+  <label for="project-brief-result">Your project brief</label><textarea id="project-brief-result" rows="8" readonly></textarea>
+  <div class="brief-actions"><button class="finder-compare-toggle" id="project-brief-copy" type="button">Copy brief</button><button class="finder-compare-toggle" id="project-brief-contact" type="button">Use in contact form</button></div>
+  <p class="finder-helper" id="project-brief-status" role="status" aria-live="polite">Your brief is created in this browser only. It is not sent or saved.</p>
+</div>
 </div>
 </div>
 </section>
