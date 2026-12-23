@@ -49,20 +49,39 @@ const expandButton=document.querySelector("#preview-expand");
 const previewDialog=document.querySelector("#preview-dialog");
 const dialogImage=document.querySelector("#preview-dialog-image");
 const closePreview=()=>{if(previewDialog.open)previewDialog.close();expandButton.focus();};
-const markImageAvailable=()=>{image.hidden=false;imageFrame.classList.remove("image-unavailable");imageLabel.textContent=currentPreviewSrc===p.image?"PROJECT PREVIEW":"SELECTED PROJECT ASSET";expandButton.disabled=false;dialogImage.src=currentPreviewSrc;dialogImage.alt=p.name+" expanded project preview";document.querySelector("#preview-dialog-title").textContent=p.name.toUpperCase()+" / PREVIEW";};
+let currentPreviewSrc=p.image;
+let coverImageRequest=0;
+const markImageAvailable=(src)=>{
+ image.hidden=false;
+ imageFrame.classList.remove("image-unavailable");
+ imageLabel.textContent=src===p.image?"PROJECT PREVIEW":"SELECTED PROJECT ASSET";
+ expandButton.disabled=false;
+ dialogImage.src=src;
+ dialogImage.alt=p.name+" expanded project preview";
+ document.querySelector("#preview-dialog-title").textContent=p.name.toUpperCase()+" / PREVIEW";
+};
+const setCoverImage=(src,alt)=>{
+ const request=++coverImageRequest;
+ currentPreviewSrc=src;
+ image.hidden=false;
+ image.alt=alt;
+ image.onload=()=>{if(request===coverImageRequest)markImageAvailable(src);};
+ image.onerror=()=>{
+  if(request!==coverImageRequest)return;
+  if(src!==p.image){setCoverImage(p.image,p.name+" project preview");return;}
+  markImageUnavailable();
+ };
+ image.src=src;
+ if(image.complete){
+  if(image.naturalWidth>0)markImageAvailable(src);
+  else if(src!==p.image)setCoverImage(p.image,p.name+" project preview");
+  else markImageUnavailable();
+ }
+};
 document.querySelector("#preview-dialog-close").addEventListener("click",closePreview);
 previewDialog.addEventListener("click",(event)=>{if(event.target===previewDialog)closePreview();});
 expandButton.addEventListener("click",()=>{if(!expandButton.disabled)previewDialog.showModal();});
-image.alt=p.name+" project preview";
-let currentPreviewSrc=p.image;
-image.addEventListener("error",()=>{
- if(currentPreviewSrc!==p.image){currentPreviewSrc=p.image;image.src=p.image;return;}
- markImageUnavailable();
-});
-image.addEventListener("load",markImageAvailable);
-image.alt=p.name+" project preview";
-image.src=p.image;
-if(image.complete){if(image.naturalWidth>0)markImageAvailable();else markImageUnavailable();}
+setCoverImage(p.image,p.name+" project preview");
 const galleryItems=projectGalleries[id]||[];
 const gallerySection=document.querySelector("#case-gallery");
 const galleryStage=document.querySelector("#case-gallery-image");
@@ -75,9 +94,7 @@ if(galleryItems.length){
  const selectGalleryItem=(item,index)=>{
   if(failedGallerySources.has(item.src))return;
   const button=galleryButtons.get(item.src);
-  currentPreviewSrc=item.src;
-  image.src=item.src;
-  image.alt=p.name+" — "+item.label;
+  setCoverImage(item.src,p.name+" — "+item.label);
   galleryStage.alt=p.name+" — "+item.label;
   galleryCaption.textContent=item.label;
   dialogImage.src=item.src;
