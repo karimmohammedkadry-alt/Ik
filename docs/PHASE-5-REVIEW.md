@@ -29,10 +29,10 @@
 - [x] Review theme persistence and system-theme transitions; storage failures are caught and system changes are observed with a legacy listener fallback.
 - [x] Review contact and project-brief validation and handoff; required fields use native validation, contact text is URL-encoded into a `mailto:` link, and the brief remains in page memory.
 - [x] Review CV content and print styles; the print stylesheet forces a light print palette and includes A4 pagination rules.
-- [ ] Review image failure behavior and optional embedded previews.
-- [ ] Check all internal links, project IDs, and script execution order.
-- [ ] Run available syntax and static consistency checks.
-- [ ] Reconcile README and architecture documentation.
+- [x] Review image failure behavior and optional embedded previews; added a request-generation guard so a delayed error from an earlier gallery selection cannot hide the currently selected image.
+- [x] Check internal hash links, project IDs, and main-page script file references; no missing hash targets, duplicate page IDs, or unresolved project IDs were found in the reviewed pages.
+- [x] Run source-level static consistency checks; see the results below. Runtime syntax and browser execution still require an actual JS runtime/browser.
+- [x] Reconcile README and architecture documentation with the Phase 5 work.
 
 ## Acceptance still required
 
@@ -56,3 +56,13 @@ Additional source-security checks:
 - Reviewed 13 JavaScript modules: no `innerHTML` assignments or dynamic `eval` / `new Function` calls were found.
 - Checked external links opening new tabs: all 24 in `index.html` and both in `project.html` include `noopener` in their `rel` attribute; the CV page has no new-tab links.
 - These checks reduce specific source-level risks but do not constitute a full security audit or runtime penetration test.
+
+## Image, link, and document integrity review
+
+- Case-study gallery selection now uses a monotonically increasing request token. An image error callback only marks an item failed if it belongs to the latest selection, preventing stale asynchronous failures from affecting a newer selection.
+- Project gallery thumbnails use native lazy loading and asynchronous decoding; homepage project preview images also use native lazy loading and asynchronous decoding.
+- The case-study iframe has a descriptive title and remains click-to-load with a restrictive sandbox.
+- Checked `index.html`, `project.html`, and `cv.html`: no duplicate IDs, all in-page hash links resolve, and every image element has an `alt` attribute (decorative gallery stage intentionally uses an empty alt).
+- Checked all homepage local script references: every referenced script file exists on the repository's `main` branch.
+- Checked all case-study links found in the homepage and case-study template against the project registry: no unknown project IDs. All seven gallery registry keys also match known projects.
+- These checks inspect repository source and GitHub file availability; they do not verify that third-party image hosts or live demo sites currently respond.
