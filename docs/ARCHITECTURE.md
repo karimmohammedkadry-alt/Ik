@@ -33,18 +33,18 @@ The arrow indicates load order. Scripts use `defer`, so they execute in document
 | `page-effects.js` | Branded skeleton loading screen lifecycle, reveal-on-scroll, project image states, and case-study image fallback |
 | `hero-interaction.js` | Fine-pointer-only, reduced-motion-aware pointer depth for the main hero artwork |
 | `scroll.js` | Scroll progress, active section state, and footer year |
-| `project-finder.js` | Local, rule-based project recommendations matched to visitor goals; no AI service or tracking. |
-| `project-compare.js` | Compares up to three recommended projects using documented registry fields; no data leaves the browser. |
+| `project-finder.js` | Local, rule-based project recommendations; clones semantic HTML templates authored in `index.html`. |
+| `project-compare.js` | Populates the HTML-authored comparison table template for up to three projects; no data leaves the browser. |
 | `project-brief.js` | Builds a structured project brief locally and can insert it into the contact form; no network or storage. |
-| `project-filters.js` | Project search, category filters, sorting, result count, and empty state |
-| `skills-explorer.js` | Interactive skill tags that search related projects |
-| `project-quick-view.js` | Accessible project quick-view dialogs and technology-based discovery |
+| `project-filters.js` | Project search, category filters, sorting, result count, and HTML-template-based empty state |
+| `skills-explorer.js` | Interactive skill tags cloned from HTML templates to search related projects |
+| `project-quick-view.js` | Populates the semantic quick-view dialog and templates authored in `index.html` |
 | `contact.js` | Contact validation and local `mailto:` composition |
 | `project.html` | Reusable case-study document shell |
 | `project.css` | Case-study layout and responsive styles |
 | `project-data.js` | Project registry and case-study narrative data |
 | `project-gallery-data.js` | Verified source-repository image assets for project galleries |
-| `project.js` | Case-study rendering, source-backed gallery interactions, preview dialog, optional live embed, and previous/next navigation |
+| `project.js` | Populates the static case-study shell and HTML templates; handles gallery interactions, preview dialog, optional live embed, and previous/next navigation |
 | `cv.html` | CV content and print action |
 | `cv.css` | CV screen and print styles |
 
@@ -108,7 +108,7 @@ When adding a project:
 ## 7. Phase 4 smart features
 
 - project-finder.js maps a visitor-selected goal to a curated set of project IDs in the verified project registry.
-- It creates result cards using text nodes and internal case-study URLs; no user input is sent to a server.
+- Result cards, headings, and evidence notes are cloned from semantic `<template>` elements authored in `index.html`; JavaScript supplies text, URLs, and interaction state only. No visitor input is sent to a server.
 - It is a deterministic recommendation helper, not an AI assistant. No tracking, account, API key, or external service is used.
 - Keep recommendation groups aligned with evidence in project-data.js; do not add unverified claims to improve match coverage.
 
@@ -152,3 +152,13 @@ The project comparison table includes a screen-reader caption. Its horizontally 
 - Responsive navigation closes after activation of either a link or an in-menu button, including the theme toggle.
 - Scroll orchestration listens for reduced-motion and fine-pointer changes using the modern MediaQueryList event API with a legacy listener fallback.
 - These source-level compatibility improvements do not replace real-browser, assistive-technology, or device acceptance. Track remaining checks in `docs/PHASE-5-REVIEW.md`.
+
+
+## 10. HTML-first rendering contract
+
+- `index.html`, `project.html`, and `cv.html` are complete, standalone HTML documents. They are not empty mount points for a JavaScript-rendered application.
+- Main-page project cards, navigation, profile content, skills, CV section, contact section, forms, and case-study page structure are authored directly in HTML.
+- Variable interface fragments are also authored in HTML `<template>` elements: finder results, comparison table rows and cells, quick-view dialog content, skill links, empty states, and image fallbacks.
+- Case-study gallery thumbnails, technology tags, and feature list items are defined in `project.html` templates.
+- JavaScript is limited to cloning those existing templates, filling text/attributes from the verified project registry, updating state, and attaching event behavior. It must not construct markup with `createElement`, `innerHTML`, `insertAdjacentHTML`, or string-built HTML.
+- Keep content meaningful without JavaScript wherever possible. Dynamic registry details and interactive features may require JavaScript, but the page shell and primary project collection remain present in the HTML source.
