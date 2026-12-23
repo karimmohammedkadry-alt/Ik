@@ -23,8 +23,8 @@
     setMenu(menuButton.getAttribute("aria-expanded") !== "true");
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
+  nav.querySelectorAll("a, button").forEach((control) => {
+    control.addEventListener("click", () => setMenu(false));
   });
 
   document.addEventListener("click", (event) => {
