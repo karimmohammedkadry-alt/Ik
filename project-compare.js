@@ -38,6 +38,10 @@
     status.textContent = selected.size + " of 3 projects selected.";
     const table = document.createElement("table");
     table.className = "finder-comparison-grid";
+    const caption = document.createElement("caption");
+    caption.className = "sr-only";
+    caption.textContent = "Side-by-side comparison of selected projects. Use each Remove button to update the comparison.";
+    table.append(caption);
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
     const corner = document.createElement("th");
