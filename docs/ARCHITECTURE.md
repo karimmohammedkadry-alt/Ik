@@ -139,3 +139,6 @@ js/
 ```
 
 Adopt it incrementally only when it improves maintainability and the site remains directly deployable as static files.
+
+
+Project Finder URL state is normalized against the supported goal list at startup. If a goal change removes comparison entries, the comparison module prunes them from memory and the share URL, then announces the number removed through the visible finder status region.
