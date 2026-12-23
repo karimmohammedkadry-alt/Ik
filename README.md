@@ -26,6 +26,7 @@ Ik/
 ├── hero-interaction.js
 ├── scroll.js
 ├── project-finder.js
+├── project-compare.js
 ├── project-filters.js
 ├── skills-explorer.js
 ├── project-quick-view.js
