@@ -99,3 +99,5 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - This keeps the address bar consistent with the reset interface; the comparison module continues to prune now-hidden project selections.
 - Static review confirms the reset callback clears the URL state before rendering the empty state.
 - Browser Back/Forward behavior and full browser acceptance remain outstanding.
+
+- Added a visible Clear selection control to the Project Finder so visitors can actually invoke the reset behavior; the control is keyboard accessible and has a visible focus state.
