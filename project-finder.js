@@ -64,9 +64,11 @@
     heading.textContent = group.title;
     fragment.append(heading);
 
+    let matchedCount = 0;
     group.ids.forEach((id) => {
       const project = registry[id];
       if (!project) return;
+      matchedCount += 1;
       const card = document.createElement("article");
       card.className = "finder-result";
       const title = document.createElement("h4");
@@ -92,7 +94,7 @@
     note.textContent = group.reason;
     fragment.append(note);
     results.replaceChildren(fragment);
-    status.textContent = group.ids.length + " relevant projects found. Results are based on documented project information.";
+    status.textContent = matchedCount + (matchedCount === 1 ? " relevant project found." : " relevant projects found.") + " Results are based on documented project information.";
   };
 
   select.addEventListener("change", () => {
