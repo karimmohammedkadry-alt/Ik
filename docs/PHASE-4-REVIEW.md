@@ -101,3 +101,12 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - Browser Back/Forward behavior and full browser acceptance remain outstanding.
 
 - Added a visible Clear selection control to the Project Finder so visitors can actually invoke the reset behavior; the control is keyboard accessible and has a visible focus state.
+
+
+## Comparison usability follow-up
+
+- Added a dedicated Clear comparison control beside the share action.
+- Clearing removes all selected projects, hides the comparison panel, resets button pressed/disabled states, and removes the `compare` query parameter.
+- The control is available only while the comparison panel is visible and uses the existing keyboard-accessible button styling.
+- Static source review confirms the action does not alter the active Project Finder goal.
+- Real-browser and assistive-technology acceptance remain outstanding.
