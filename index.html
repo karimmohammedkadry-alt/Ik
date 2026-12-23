@@ -9,7 +9,7 @@
 <title>Karim Mohammed — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="styles.css"><script defer src="theme.js"></script><script defer src="navigation.js"></script><script defer src="page-effects.js"></script><script defer src="hero-interaction.js"></script><script defer src="scroll.js"></script><script defer src="project-data.js"></script><script defer src="project-finder.js"></script><script defer src="project-filters.js"></script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="styles.css"><script defer src="theme.js"></script><script defer src="navigation.js"></script><script defer src="page-effects.js"></script><script defer src="hero-interaction.js"></script><script defer src="scroll.js"></script><script defer src="project-data.js"></script><script defer src="project-finder.js"></script><script defer src="project-compare.js"></script><script defer src="project-filters.js"></script>
 <script defer src="skills-explorer.js"></script><script defer src="project-quick-view.js"></script><script defer src="contact.js"></script>
 </head>
 <body>
@@ -82,6 +82,7 @@
 </form>
 <p class="finder-status" id="project-finder-status" role="status" aria-live="polite">Choose a goal to see relevant projects.</p>
 <div class="finder-results" id="project-finder-results" aria-live="polite"></div>
+<div class="project-comparison" id="project-comparison" hidden><div class="comparison-heading"><h3>Project comparison</h3><p id="project-comparison-status" role="status" aria-live="polite">Choose up to three projects from the recommendations above.</p></div><div id="project-comparison-table" class="comparison-table-wrap"></div><p class="finder-helper">Comparison uses repository-documented information. “Not verified” or incomplete details are intentionally preserved.</p></div>
 </div>
 </div>
 </section>
