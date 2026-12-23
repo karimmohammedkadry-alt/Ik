@@ -8,7 +8,7 @@ const p=projects[id];
 if(!p){
  document.title="Project not found — Karim Mohammed";
  document.querySelector("#case-kicker").textContent="PORTFOLIO / 404";
- document.querySelector("#case-title").textContent="Project not found";
+ document.querySelector("#case-title-text").textContent="Project not found";
  document.querySelector("#case-summary").textContent="This project link is not available. Use the All projects link above to return to the full collection.";
  document.querySelector(".case-actions").hidden=true;
  document.querySelectorAll(".case-cover, #case-gallery, #case-demo, .case-overview, .case-facts, .case-details, .case-pagination, .case-next").forEach((section)=>{section.hidden=true;});
@@ -16,7 +16,7 @@ if(!p){
 document.title=p.name+" — Case Study | Karim Mohammed";
 document.querySelector('meta[name="description"]').content=p.summary;
 document.querySelector("#case-kicker").textContent="CASE STUDY / "+p.type.toUpperCase();
-const caseTitle=document.querySelector("#case-title");caseTitle.replaceChildren(document.createTextNode(p.name));const titleDot=document.createElement("span");titleDot.className="blue";titleDot.textContent=".";caseTitle.append(titleDot);
+document.querySelector("#case-title-text").textContent=p.name;
 for(const [id,key] of [["case-summary","summary"],["case-overview","overview"],["case-purpose","purpose"],["case-type","type"],["case-frontend","frontend"],["case-backend","backend"],["case-status","status"],["case-notes","notes"]])document.getElementById(id).textContent=p[key]||"Not documented";
 const liveLink=document.querySelector("#case-live");
 const repoLink=document.querySelector("#case-repo");
@@ -114,20 +114,16 @@ if(galleryItems.length){
   };
   galleryStage.src=item.src;
  };
+ const galleryThumbTemplate=document.querySelector("#case-gallery-thumb-template");
  galleryItems.forEach((item,index)=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="case-gallery-thumb";
+  if(!galleryThumbTemplate)return;
+  const button=galleryThumbTemplate.content.firstElementChild.cloneNode(true);
+  const thumb=button.querySelector("img");
+  const label=button.querySelector("span");
   button.setAttribute("aria-pressed",String(index===0));
   button.setAttribute("aria-label","Show "+item.label);
-  const thumb=document.createElement("img");
   thumb.src=item.src;
-  thumb.alt="";
-  thumb.loading="lazy";
-  thumb.decoding="async";
-  const label=document.createElement("span");
   label.textContent=item.label;
-  button.append(thumb,label);
   button.addEventListener("click",()=>selectGalleryItem(item,index));
   thumb.addEventListener("error",()=>{button.hidden=true;});
   galleryButtons.set(item.src,button);
@@ -136,8 +132,24 @@ if(galleryItems.length){
  selectGalleryItem(galleryItems[0],0);
 }
 const isVerifiedLabel=(value)=>value&&!/^(not verified|not documented|source repository needed)$/i.test(String(value).trim());
-for(const [id,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){const target=document.getElementById(id);(p[key]||[]).filter(isVerifiedLabel).forEach(item=>{const tag=document.createElement("span");tag.textContent=item;target.append(tag)})}
-const features=document.querySelector("#case-features");(p.features||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;features.append(li)});
+const tagTemplate=document.querySelector("#case-tag-template");
+for(const [nodeId,key] of [["case-languages","languages"],["case-frameworks","frameworks"],["case-tools","tools"]]){
+ const target=document.getElementById(nodeId);
+ (p[key]||[]).filter(isVerifiedLabel).forEach(item=>{
+  if(!tagTemplate)return;
+  const tag=tagTemplate.content.firstElementChild.cloneNode(true);
+  tag.textContent=item;
+  target.append(tag);
+ });
+}
+const featureTemplate=document.querySelector("#case-feature-template");
+const features=document.querySelector("#case-features");
+(p.features||[]).forEach(item=>{
+ if(!featureTemplate)return;
+ const li=featureTemplate.content.firstElementChild.cloneNode(true);
+ li.textContent=item;
+ features.append(li);
+});
 }
 
 // Evidence-led narrative for each case study. Descriptions avoid claiming unverified production outcomes.
