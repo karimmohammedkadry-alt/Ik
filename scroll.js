@@ -39,8 +39,12 @@
   if (progress || hero) {
     window.addEventListener("scroll", requestScrollUpdate, { passive: true });
     window.addEventListener("resize", requestScrollUpdate, { passive: true });
-    reducedMotion.addEventListener?.("change", requestScrollUpdate);
-    finePointer.addEventListener?.("change", requestScrollUpdate);
+    const watchMediaQuery = (query) => {
+      if (query.addEventListener) query.addEventListener("change", requestScrollUpdate);
+      else if (query.addListener) query.addListener(requestScrollUpdate);
+    };
+    watchMediaQuery(reducedMotion);
+    watchMediaQuery(finePointer);
     updateScrollState();
   }
 
