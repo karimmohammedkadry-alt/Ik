@@ -130,3 +130,11 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - When changing goals removes comparison selections, the visible Project Finder live region now announces how many selections were removed and why.
 - The comparison table, selected states, and share URL remain synchronized after the automatic pruning.
 - Static source checks cover these state transitions; browser Back/Forward and assistive-technology behavior still require real-browser acceptance.
+
+
+## Comparison table accessibility refinement
+
+- Added a screen-reader-only table caption that describes the comparison and the per-project removal controls.
+- Made the horizontally scrollable comparison wrapper a named, keyboard-focusable region so keyboard users can reach and scroll the table on narrow screens.
+- Added a visible focus outline to the scroll region.
+- Browser, zoom, and assistive-technology acceptance remain outstanding.
