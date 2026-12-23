@@ -736,3 +736,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 
 /* Project Finder reset control */
 .finder-form-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.finder-form-actions .finder-helper{margin:8px 0 0;flex:1 1 220px}.finder-reset{min-height:40px;padding:0 13px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 10px var(--display);cursor:pointer}.finder-reset:hover{border-color:var(--blue);color:var(--blue)}.finder-reset:focus-visible{outline:3px solid var(--blue);outline-offset:3px}@media(max-width:520px){.finder-form-actions{align-items:flex-start;flex-direction:column}.finder-reset{width:100%}}
+
+
+/* Phase 4 — accessible per-project comparison removal */
+.finder-comparison-grid thead th{white-space:normal}
+.comparison-remove{display:block;margin:8px 0 0;padding:5px 8px;border:1px solid var(--line);background:transparent;color:var(--grey);font:600 10px var(--display);cursor:pointer}
+.comparison-remove:hover,.comparison-remove:focus-visible{border-color:var(--blue);color:var(--blue);outline-offset:3px}
