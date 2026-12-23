@@ -26,9 +26,9 @@
 
 - [x] Main-page navigation interaction reviewed.
 - [x] Scroll media-query listeners reviewed.
-- [ ] Review theme persistence and system-theme transitions.
-- [ ] Review contact and project-brief form validation and handoff.
-- [ ] Review CV content, print styles, and responsive layout.
+- [x] Review theme persistence and system-theme transitions; storage failures are caught and system changes are observed with a legacy listener fallback.
+- [x] Review contact and project-brief validation and handoff; required fields use native validation, contact text is URL-encoded into a `mailto:` link, and the brief remains in page memory.
+- [x] Review CV content and print styles; the print stylesheet forces a light print palette and includes A4 pagination rules.
 - [ ] Review image failure behavior and optional embedded previews.
 - [ ] Check all internal links, project IDs, and script execution order.
 - [ ] Run available syntax and static consistency checks.
@@ -47,3 +47,7 @@ Real-browser and device checks have not been performed as part of this source-on
 - no browser-console errors.
 
 No deployment or Vercel build is part of this phase without separate explicit authorization. A GitHub commit does not prove that GitHub Pages has published the latest revision.
+
+## Source-level consistency checks
+
+A focused static source check passed **16/16** assertions covering script order, mobile navigation dismissal, Escape focus restoration, media-query compatibility, theme persistence fallback, form validation and handoff, safe text rendering, comparison limits, and CV print rules. These are source-pattern and consistency checks only; they are not JavaScript runtime tests, browser automation, visual QA, or device acceptance.
