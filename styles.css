@@ -747,3 +747,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 /* Phase 4 — keyboard and screen-reader context for the comparison table */
 .comparison-table-wrap:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .finder-comparison-grid caption{padding:10px 14px;text-align:left;color:var(--grey);font-size:11px}
+
+
+/* Progressive enhancement: keep primary content readable when JavaScript is unavailable. */
+html:not(.has-js) .reveal{opacity:1;transform:none;filter:none;}
