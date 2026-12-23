@@ -139,3 +139,10 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Removed `will-change: opacity, transform` from the blanket `.has-js .reveal` rule. Reveal elements still use their opacity/transform transitions, but are no longer all explicitly promoted for compositing up front.
 - Kept `will-change` only for the small scroll-progress indicator and the reduced-motion reset. This reduces unnecessary layer-promotion pressure on pages with many reveal elements.
 - CSS consolidation remains deferred until visual regression can be checked in a real browser; the accumulated media-query and selector structure should not be rewritten blindly.
+
+## Current HTML and local-asset integrity pass
+
+- Rechecked `index.html`, `project.html`, and `cv.html` on `main`: no duplicate IDs and no unresolved in-page hash targets were found.
+- Every external link using `target="_blank"` in the three pages includes `rel="noopener"` (25 homepage links, 2 case-study links, and none on the CV page).
+- Compared every local script and stylesheet reference in all three HTML pages against the current recursive repository tree: no missing local assets were found (16 JavaScript files and 4 CSS files in the tree).
+- This is a source/tree integrity check only. It does not verify remote images, external demo availability, or browser rendering.
