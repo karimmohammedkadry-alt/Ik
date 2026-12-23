@@ -97,7 +97,10 @@
     render(select.value);
   });
   form.addEventListener("reset", () => {
-    window.requestAnimationFrame(() => render(""));
+    window.requestAnimationFrame(() => {
+      updateGoalUrl("");
+      render("");
+    });
   });
   render(select.value);
 })();
