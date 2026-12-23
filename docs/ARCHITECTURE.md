@@ -145,3 +145,10 @@ Project Finder URL state is normalized against the supported goal list at startu
 
 
 The project comparison table includes a screen-reader caption. Its horizontally scrollable wrapper is a named, keyboard-focusable region with a visible focus indicator for narrow-screen navigation.
+
+
+## 9. Phase 5 quality hardening
+
+- Responsive navigation closes after activation of either a link or an in-menu button, including the theme toggle.
+- Scroll orchestration listens for reduced-motion and fine-pointer changes using the modern MediaQueryList event API with a legacy listener fallback.
+- These source-level compatibility improvements do not replace real-browser, assistive-technology, or device acceptance. Track remaining checks in `docs/PHASE-5-REVIEW.md`.
