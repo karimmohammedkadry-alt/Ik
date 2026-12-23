@@ -46,10 +46,18 @@
     headRow.append(corner);
 
     const projects = Array.from(selected).map((id) => [id, registry[id]]).filter((entry) => entry[1]);
-    projects.forEach(([, project]) => {
+    projects.forEach(([id, project]) => {
       const th = document.createElement("th");
       th.scope = "col";
-      th.textContent = project.name;
+      const name = document.createElement("span");
+      name.textContent = project.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "comparison-remove";
+      remove.dataset.removeCompareId = id;
+      remove.setAttribute("aria-label", "Remove " + project.name + " from comparison");
+      remove.textContent = "Remove";
+      th.append(name, remove);
       headRow.append(th);
     });
     head.append(headRow);
@@ -101,6 +109,21 @@
     renderComparison();
     syncButtons();
     syncShareUrl();
+  });
+
+  tableHost.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-compare-id]");
+    if (!button || !tableHost.contains(button)) return;
+    const id = button.dataset.removeCompareId;
+    if (!selected.has(id)) return;
+    selected.delete(id);
+    renderComparison();
+    syncButtons();
+    syncShareUrl();
+    const resultButton = results.querySelector('[data-compare-id="' + id + '"]');
+    if (resultButton) resultButton.focus();
+    else results.querySelector("[data-compare-id]")?.focus();
+    if (finderStatus) finderStatus.textContent = "Project removed from comparison.";
   });
 
   const clearButton = document.querySelector("#project-comparison-clear");
