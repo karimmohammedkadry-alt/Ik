@@ -704,3 +704,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 :root[data-theme="dark"] .finder-comparison-grid{background:#10151d}
 :root[data-theme="dark"] .finder-comparison-grid thead th{background:#202836}
 @media(prefers-reduced-motion:reduce){.finder-compare-toggle{transition:none}}
+
+/* Phase 4 — shareable finder and comparison states */
+.comparison-share{margin:16px 0 0}
