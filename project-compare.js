@@ -3,6 +3,7 @@
   const results = document.querySelector("#project-finder-results");
   const panel = document.querySelector("#project-comparison");
   const status = document.querySelector("#project-comparison-status");
+  const finderStatus = document.querySelector("#project-finder-status");
   const tableHost = document.querySelector("#project-comparison-table");
   const registry = window.PORTFOLIO_PROJECTS || {};
   if (!results || !panel || !status || !tableHost) return;
@@ -109,7 +110,8 @@
       renderComparison();
       syncButtons();
       syncShareUrl();
-      status.textContent = "Comparison cleared. Choose projects above to start a new comparison.";
+      if (finderStatus) finderStatus.textContent = "Comparison cleared. Choose projects above to start a new comparison.";
+      results.querySelector("[data-compare-id]")?.focus();
     });
   }
 
