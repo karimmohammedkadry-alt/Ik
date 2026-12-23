@@ -1,6 +1,6 @@
 # Phase 4 — Smart Features
 
-**Status: three features implemented; phase remains in progress.**
+**Status: four features implemented; phase remains in progress.**
 
 ## Scope
 
@@ -73,3 +73,21 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - Comparison IDs are validated against the currently rendered recommendation buttons and the project registry; the three-project limit remains enforced.
 - Browser history is updated with `replaceState` so each interaction does not flood the Back stack.
 - Real-browser refresh, direct-link restoration, clipboard permissions, and cross-device acceptance remain outstanding.
+
+
+## Implemented: local Project Brief Builder
+
+- Added a short brief flow for project type, intended audience, goals/requirements, and preferred timing.
+- Visitors can generate a readable plain-text brief, copy it, or insert it into the existing contact form.
+- Generated content remains in page memory; it is not submitted, stored, or transmitted by the brief builder.
+- The contact form retains its existing behavior: it prepares an email through the visitor's configured email app.
+- Required fields use native validation; optional audience and timing values are clearly marked as undecided when omitted.
+- Output uses a labelled readonly text area and a live status region. Clipboard failure falls back to selecting the text for manual copy.
+- Scrolling respects reduced-motion preferences.
+
+## QA notes for Project Brief Builder
+
+- Static source review confirms visitor values are inserted into a text value, not interpreted as HTML.
+- The feature makes no fetch/XHR requests and uses no cookies, local storage, analytics, or AI service.
+- Contact handoff only assigns the generated text to the existing message field; it does not submit the contact form.
+- Real-browser validation, clipboard permission behavior, keyboard/screen-reader checks, and responsive/dark-theme acceptance remain outstanding.
