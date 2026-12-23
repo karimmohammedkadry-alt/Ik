@@ -1,38 +1,21 @@
-/* Phase 4 — evidence-led project finder. Matching is local and rule-based; no visitor data leaves the browser. */
+/* Evidence-led project finder. All rendered structures are authored in index.html templates. */
 (() => {
   const form = document.querySelector("#project-finder-form");
   const select = document.querySelector("#project-finder-goal");
   const results = document.querySelector("#project-finder-results");
   const status = document.querySelector("#project-finder-status");
   const registry = window.PORTFOLIO_PROJECTS || {};
-  if (!form || !select || !results || !status) return;
+  const headingTemplate = document.querySelector("#finder-heading-template");
+  const cardTemplate = document.querySelector("#finder-result-template");
+  const noteTemplate = document.querySelector("#finder-evidence-template");
+  if (!form || !select || !results || !status || !headingTemplate || !cardTemplate || !noteTemplate) return;
 
   const recommendations = {
-    commerce: {
-      title: "E-commerce & shopping",
-      ids: ["flora-fashion", "shopflow", "lumora", "water", "velora"],
-      reason: "These projects document storefront, catalogue, cart, or commerce-management work. Their production capabilities differ, so check each case study."
-    },
-    webapp: {
-      title: "Web apps & dashboards",
-      ids: ["codex-app-store", "shopflow", "lumora", "velora"],
-      reason: "These repositories document application, account, administration, or workspace foundations. Some workflows are demos or need production configuration."
-    },
-    business: {
-      title: "Brand & presentation websites",
-      ids: ["arkan-real-estate", "doco", "flora-fashion", "water", "athar"],
-      reason: "These examples present a property, restaurant, fashion, streetwear, or architecture concept. Athar's technical implementation is not yet verified."
-    },
-    visual: {
-      title: "Visual & interactive experiences",
-      ids: ["roua", "arkan-real-estate", "athar"],
-      reason: "These projects are presented as visual web experiences. Library dependencies do not prove every animation or 3D feature is active in the live site."
-    },
-    rtl: {
-      title: "Arabic & RTL interfaces",
-      ids: ["shopflow"],
-      reason: "ShopFlow's repository documentation explicitly identifies an Arabic right-to-left interface."
-    }
+    commerce: { title: "E-commerce & shopping", ids: ["flora-fashion", "shopflow", "lumora", "water", "velora"], reason: "These projects document storefront, catalogue, cart, or commerce-management work. Their production capabilities differ, so check each case study." },
+    webapp: { title: "Web apps & dashboards", ids: ["codex-app-store", "shopflow", "lumora", "velora"], reason: "These repositories document application, account, administration, or workspace foundations. Some workflows are demos or need production configuration." },
+    business: { title: "Brand & presentation websites", ids: ["arkan-real-estate", "doco", "flora-fashion", "water", "athar"], reason: "These examples present a property, restaurant, fashion, streetwear, or architecture concept. Athar's technical implementation is not yet verified." },
+    visual: { title: "Visual & interactive experiences", ids: ["roua", "arkan-real-estate", "athar"], reason: "These projects are presented as visual web experiences. Library dependencies do not prove every animation or 3D feature is active in the live site." },
+    rtl: { title: "Arabic & RTL interfaces", ids: ["shopflow"], reason: "ShopFlow's repository documentation explicitly identifies an Arabic right-to-left interface." }
   };
 
   const validGoal = (goal) => Object.prototype.hasOwnProperty.call(recommendations, goal);
@@ -46,8 +29,6 @@
     else url.searchParams.delete("goal");
     history.replaceState(null, "", url);
   };
-
-  // Normalize malformed or unsupported shared goal values on first load.
   updateGoalUrl(select.value);
 
   const render = (goal) => {
@@ -57,10 +38,8 @@
       status.textContent = "Choose a goal to see relevant projects.";
       return;
     }
-
     const fragment = document.createDocumentFragment();
-    const heading = document.createElement("p");
-    heading.className = "finder-match-heading";
+    const heading = headingTemplate.content.firstElementChild.cloneNode(true);
     heading.textContent = group.title;
     fragment.append(heading);
 
@@ -69,28 +48,19 @@
       const project = registry[id];
       if (!project) return;
       matchedCount += 1;
-      const card = document.createElement("article");
-      card.className = "finder-result";
-      const title = document.createElement("h4");
-      title.textContent = project.name;
-      const summary = document.createElement("p");
-      summary.textContent = project.summary || "Open the case study for verified project details.";
-      const link = document.createElement("a");
+      const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      card.querySelector("[data-project-name]").textContent = project.name;
+      card.querySelector("[data-project-summary]").textContent = project.summary || "Open the case study for verified project details.";
+      const link = card.querySelector("[data-case-link]");
       link.href = "project.html?id=" + encodeURIComponent(id);
-      link.textContent = "Read case study ↗";
       link.setAttribute("aria-label", "Read the " + project.name + " case study");
-      const compare = document.createElement("button");
-      compare.type = "button";
-      compare.className = "finder-compare-toggle";
+      const compare = card.querySelector("[data-compare-id]");
       compare.dataset.compareId = id;
-      compare.setAttribute("aria-pressed", "false");
-      compare.textContent = "Add to comparison";
-      card.append(title, summary, link, compare);
+      compare.setAttribute("aria-label", "Add " + project.name + " to comparison");
       fragment.append(card);
     });
 
-    const note = document.createElement("p");
-    note.className = "finder-evidence-note";
+    const note = noteTemplate.content.firstElementChild.cloneNode(true);
     note.textContent = group.reason;
     fragment.append(note);
     results.replaceChildren(fragment);
