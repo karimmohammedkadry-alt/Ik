@@ -91,6 +91,13 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - A final scan found **zero HTML-like string fragments** across all 15 JavaScript files, confirming that no HTML markup strings are being assembled in JavaScript.
 
 
+## CV print behavior separation
+
+- Removed the inline `onclick` handler from the CV print button.
+- Added `cv-print.js` as a deferred, page-specific behavior module; the HTML now contains only the button and its stable ID.
+- Updated the README and architecture inventory to document the separate print behavior module.
+- This is a source-level separation check only; the browser print dialog and resulting PDF pagination still require real-browser acceptance.
+
 ## Progressive enhancement and dialog accessibility
 
 - Verified the existing no-JavaScript reveal fallback remains intact: reveal elements default to visible and only animate after the `html.has-js` enhancement class is added.
