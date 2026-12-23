@@ -79,7 +79,7 @@ When adding a project:
 ## 4. State and behavior
 
 - Theme preference is stored under `karim-portfolio-theme`; system preference is the fallback when no saved choice exists.
-- Project discovery and the project finder run client-side; the finder uses a curated, evidence-led mapping and does not transmit visitor choices.
+- Project discovery and the project finder run client-side; the finder uses a curated, evidence-led mapping and does not transmit visitor choices. Finder goals and comparison selections can be shared through validated URL query parameters.
 - Contact form validation is browser-native. Submission prepares a `mailto:` URL; no message database or server endpoint is configured.
 - The `id` query parameter selects the case-study registry entry.
 - Project galleries reference image assets in the corresponding public source repositories; they are selected assets, not claims of full-page screenshots.
@@ -112,6 +112,8 @@ When adding a project:
 - Keep recommendation groups aligned with evidence in project-data.js; do not add unverified claims to improve match coverage.
 
 - `project-compare.js` lets visitors compare up to three currently recommended projects across type, frontend, backend, and documented status. It reads only `window.PORTFOLIO_PROJECTS` and creates table content with `textContent`.
+
+- The `goal` and `compare` URL parameters restore the current finder goal and up to three valid comparison IDs. They are validated against the curated recommendation map and current registry; no visitor state is stored server-side.
 
 ## 8. Future architecture direction
 
