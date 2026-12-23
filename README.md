@@ -25,6 +25,7 @@ Ik/
 ├── page-effects.js
 ├── hero-interaction.js
 ├── scroll.js
+├── project-finder.js
 ├── project-filters.js
 ├── skills-explorer.js
 ├── project-quick-view.js
@@ -80,7 +81,7 @@ No package installation or build step is required.
 
 A local HTTP server is recommended for consistent browser behavior.
 
-The current implementation and outstanding Phase 3 acceptance checks are tracked in [`docs/PHASE-3-REVIEW.md`](docs/PHASE-3-REVIEW.md).
+The current implementation and outstanding Phase 3 acceptance checks are tracked in [`docs/PHASE-3-REVIEW.md`](docs/PHASE-3-REVIEW.md). Phase 4 smart-feature work is tracked in [`docs/PHASE-4-REVIEW.md`](docs/PHASE-4-REVIEW.md).
 
 ## Accuracy and known limitations
 
