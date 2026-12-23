@@ -55,11 +55,12 @@ Deferred scripts load in this order:
 3. `page-effects.js` — branded skeleton loading screen lifecycle, reveal-on-scroll, and image states.
 4. `hero-interaction.js` — optional pointer-driven depth on the hero artwork; disabled for touch and reduced-motion users.
 5. `scroll.js` — scroll progress, active section, and footer year.
-6. `project-finder.js` — local, evidence-led project recommendations based on visitor goals.
-7. `project-filters.js` — search, category filtering, sorting, and empty state.
-8. `skills-explorer.js` — interactive skill tags that filter the project collection.
-9. `project-quick-view.js` — accessible quick-view dialogs and technology-based discovery.
-10. `contact.js` — form validation and local email composition.
+6. `project-data.js` — project registry used by the finder and project discovery modules.
+7. `project-finder.js` — local, evidence-led project recommendations based on visitor goals.
+8. `project-filters.js` — search, category filtering, sorting, and empty state.
+9. `skills-explorer.js` — interactive skill tags that filter the project collection.
+10. `project-quick-view.js` — accessible quick-view dialogs and technology-based discovery.
+11. `contact.js` — form validation and local email composition.
 
 ### Project case studies
 `project.html` loads shared page modules first, then `project-data.js`, `project-gallery-data.js`, and `project.js` in that order. The project registry exposes `window.PORTFOLIO_PROJECTS` and `window.PORTFOLIO_CASE_STUDY_DETAILS`; the gallery registry exposes `window.PORTFOLIO_PROJECT_GALLERIES`. The renderer builds case studies, source-backed image galleries, an expanded preview dialog, and optional click-to-load live embeds. The homepage also provides an evidence-led project finder, interactive skill-to-project links, quick-view dialogs, technology-aware search, category filters, sorting, and shareable URL state.
