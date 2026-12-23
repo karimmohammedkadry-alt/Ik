@@ -122,3 +122,11 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - Keyboard focus returns to that project's Add to comparison control in the recommendation list, and the visible finder status announces the change.
 - The control uses a text label and accessible name rather than an icon-only action.
 - Browser and screen-reader acceptance remain outstanding.
+
+
+## Share-state and comparison announcement refinement
+
+- Unsupported or malformed Project Finder goal parameters are normalized out of the URL on initial load; valid query parameters are preserved.
+- When changing goals removes comparison selections, the visible Project Finder live region now announces how many selections were removed and why.
+- The comparison table, selected states, and share URL remain synchronized after the automatic pruning.
+- Static source checks cover these state transitions; browser Back/Forward and assistive-technology behavior still require real-browser acceptance.
