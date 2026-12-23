@@ -1,6 +1,6 @@
 # Phase 4 — Smart Features
 
-**Status: first feature implemented; phase remains in progress.**
+**Status: two features implemented; phase remains in progress.**
 
 ## Scope
 
@@ -39,3 +39,20 @@ Add genuinely useful, low-friction features while preserving the framework-free 
 - Confirm no console errors.
 
 Phase 4 remains open until the remaining smart-feature scope is reviewed and browser acceptance is completed. Phase 3's separate browser acceptance gate also remains open.
+
+
+## Implemented: evidence-led Project Comparison
+
+- Visitors can select up to three projects from the Project Finder recommendations.
+- A comparison table shows project type, frontend, backend, and documented status from the existing project registry.
+- Missing or unverified data stays visible as documented; the feature does not fill gaps with guesses.
+- Selection and comparison run locally in memory. No account, storage, analytics, network request, or AI service is used.
+- Controls expose pressed/disabled states, use semantic table headers, and remain keyboard-operable.
+- The comparison table scrolls horizontally on narrow screens and follows the light/dark theme.
+
+## QA notes for comparison
+
+- Static source review confirms the selection cap is three and project records are read by stable registry ID.
+- Table labels and cell values are inserted with `textContent` rather than HTML parsing.
+- The comparison panel remains hidden until at least one project is selected.
+- Real-browser interaction, screen-reader, responsive, and dark-theme acceptance remains outstanding.
