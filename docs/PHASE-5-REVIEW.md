@@ -127,3 +127,9 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Parsed all **16/16** JavaScript modules from the current `main` branch with a JavaScript syntax compilation check; all passed, including the new `cv-print.js` and updated `hero-interaction.js`.
 - Re-scanned all **16/16** modules for HTML markup construction APIs (`createElement`, `insertAdjacentHTML`, `innerHTML =`, and `outerHTML =`) and HTML-like string fragments; none were found.
 - This confirms source syntax and the HTML/behavior separation at the checked revision. It does not execute the modules or replace runtime/browser testing.
+
+## Case-study preview dialog focus restoration
+
+- The expanded project-preview dialog now restores keyboard focus to its invoking Expand control when it closes, including the native Escape close path.
+- The close event checks that the invoking control remains enabled before focusing it.
+- Browser-level keyboard verification is still required; this source change does not establish real-browser acceptance.
