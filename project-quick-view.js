@@ -15,6 +15,9 @@
   const buttonTemplate = document.querySelector("#quick-view-button-template");
   if (!cards.length || !dialog || !title || !summary || !facts || !tags || !actions || !close || !factTemplate || !tagTemplate || !actionTemplate || !buttonTemplate) return;
 
+  let lastInvoker = null;
+  let focusAfterClose = null;
+
   const addFact = (label, value) => {
     const item = factTemplate.content.firstElementChild.cloneNode(true);
     item.querySelector("[data-fact-label]").textContent = label;
@@ -30,7 +33,9 @@
   const isRepositoryUrl = (value) => {
     try { return new URL(value).hostname === "github.com"; } catch { return false; }
   };
-  const openDialog = (project) => {
+  const openDialog = (project, trigger) => {
+    lastInvoker = trigger;
+    focusAfterClose = null;
     title.textContent = project.name;
     summary.textContent = project.summary || "Project overview is not documented.";
     facts.replaceChildren();
@@ -46,14 +51,14 @@
         tag.textContent = item;
         tag.setAttribute("aria-label", "Find other projects using " + item);
         tag.addEventListener("click", () => {
-          dialog.close();
           const search = document.querySelector("#project-search");
           if (search) {
             search.value = item;
             search.dispatchEvent(new Event("input", { bubbles: true }));
             document.querySelector("#work")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-            search.focus({ preventScroll: true });
+            focusAfterClose = search;
           }
+          dialog.close();
         });
         tags.append(tag);
       });
@@ -70,6 +75,7 @@
     addLink(isRepositoryUrl(liveUrl) ? "Open source repository" : "Open live project", liveUrl);
     if (repoUrl && repoUrl !== liveUrl) addLink("Source code", repoUrl);
     dialog.showModal();
+    close.focus();
   };
 
   cards.forEach((card) => {
@@ -79,10 +85,16 @@
     if (!project) return;
     const button = buttonTemplate.content.firstElementChild.cloneNode(true);
     button.setAttribute("aria-label", "Quick view: " + project.name);
-    button.addEventListener("click", () => openDialog(project));
+    button.addEventListener("click", () => openDialog(project, button));
     card.querySelector(".project-meta")?.append(button);
   });
 
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => {
+    const target = focusAfterClose || lastInvoker;
+    focusAfterClose = null;
+    lastInvoker = null;
+    target?.focus({ preventScroll: true });
+  });
 })();
