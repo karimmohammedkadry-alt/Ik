@@ -5,7 +5,14 @@ const projectOrder = Object.keys(projects);
 
 const params=new URLSearchParams(location.search);const id=params.get("id")||"";
 const p=projects[id];
-if(!p){document.querySelector("#case-title").textContent="Project not found";document.querySelector("#case-summary").textContent="This project link is not available. Return to the portfolio to explore the full collection.";document.querySelector("#case-overview").textContent="No case study data was found for this address.";document.querySelector("#case-live").hidden=true;document.querySelector("#case-repo").hidden=true;}else{
+if(!p){
+ document.title="Project not found — Karim Mohammed";
+ document.querySelector("#case-kicker").textContent="PORTFOLIO / 404";
+ document.querySelector("#case-title").textContent="Project not found";
+ document.querySelector("#case-summary").textContent="This project link is not available. Use the All projects link above to return to the full collection.";
+ document.querySelector(".case-actions").hidden=true;
+ document.querySelectorAll(".case-cover, #case-gallery, #case-demo, .case-overview, .case-facts, .case-details, .case-pagination, .case-next").forEach((section)=>{section.hidden=true;});
+}else{
 document.title=p.name+" — Case Study | Karim Mohammed";
 document.querySelector('meta[name="description"]').content=p.summary;
 document.querySelector("#case-kicker").textContent="CASE STUDY / "+p.type.toUpperCase();
