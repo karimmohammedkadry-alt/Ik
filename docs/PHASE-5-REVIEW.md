@@ -109,3 +109,9 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - These remain source-level checks; they do not replace browser keyboard testing, visual regression checks, or real device acceptance.
 
 - Added explicit keyboard focus indicators for the global theme/menu controls, case-study back and text links, quick-view close button, project search/sort controls, comparison removal, and skill filter chips. This supplements existing focus states for buttons, filters, forms, galleries, and dialogs.
+
+## Image progressive enhancement and animation resource use
+
+- Project-card images now keep their normal visible state when JavaScript is unavailable. The opacity-based image-loading treatment is scoped under `.has-js`, which is added by the enhancement script.
+- Removed the blanket `will-change: opacity, transform` from every `.reveal` element. The browser can manage compositing normally instead of promoting a potentially large set of off-screen elements pre-emptively.
+- These are source-level improvements; verify image loading, reveal transitions, and scrolling on real browsers and devices before phase acceptance.
