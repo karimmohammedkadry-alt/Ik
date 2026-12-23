@@ -707,3 +707,24 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 
 /* Phase 4 — shareable finder and comparison states */
 .comparison-share{margin:16px 0 0}
+
+
+/* Phase 4 — project brief builder */
+.project-brief-form{display:grid;gap:11px;margin-top:24px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);background:var(--white)}
+.brief-heading h3{margin:5px 0 8px;font:700 clamp(22px,3vw,30px)/1.1 var(--display)}
+.brief-heading>p:last-child{max-width:520px;margin:0 0 8px;color:var(--grey);font-size:12px;line-height:1.7}
+.project-brief-form label,.project-brief-output>label{margin-top:5px;font:700 10px var(--display);letter-spacing:.04em}
+.project-brief-form input,.project-brief-form select,.project-brief-form textarea,.project-brief-output textarea{width:100%;min-width:0;min-height:46px;padding:12px 13px;border:1px solid var(--line);border-radius:2px;background:var(--soft);color:var(--ink);font:500 12px/1.65 var(--body)}
+.project-brief-form textarea,.project-brief-output textarea{resize:vertical}
+.project-brief-form input:focus-visible,.project-brief-form select:focus-visible,.project-brief-form textarea:focus-visible,.project-brief-output textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.project-brief-form button{justify-self:start;margin-top:5px}
+.project-brief-output{display:grid;gap:10px;margin-top:14px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);background:var(--soft)}
+.project-brief-output[hidden]{display:none}
+.project-brief-output textarea{min-height:190px;background:var(--white);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.brief-actions{display:flex;flex-wrap:wrap;gap:8px}
+.brief-actions .finder-compare-toggle{margin:0}
+:root[data-theme="dark"] .project-brief-form,:root[data-theme="dark"] .project-brief-output{background:#171d27}
+:root[data-theme="dark"] .project-brief-form input,:root[data-theme="dark"] .project-brief-form select,:root[data-theme="dark"] .project-brief-form textarea{background:#0f1218;color:#f3f5f8;border-color:var(--line);color-scheme:dark}
+:root[data-theme="dark"] .project-brief-output textarea{background:#10151d;color:#f3f5f8;border-color:var(--line)}
+@media(max-width:520px){.project-brief-form button{width:100%;justify-content:space-between}.brief-actions{display:grid;grid-template-columns:1fr}.brief-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.project-brief-form *{scroll-behavior:auto}}
