@@ -126,4 +126,6 @@
   });
   observer.observe(results, { childList: true, subtree: true });
   renderComparison();
+  syncButtons();
+  syncShareUrl();
 })();
