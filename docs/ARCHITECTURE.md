@@ -16,7 +16,7 @@ Browser
 │       → project-data.js → project-gallery-data.js → project.js
 └── cv.html
     ├── tokens.css → cv.css
-    └── theme.js
+    └── theme.js → cv-print.js
 ```
 
 The arrow indicates load order. Scripts use `defer`, so they execute in document order after HTML parsing.
