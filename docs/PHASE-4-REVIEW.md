@@ -110,3 +110,6 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 - The control is available only while the comparison panel is visible and uses the existing keyboard-accessible button styling.
 - Static source review confirms the action does not alter the active Project Finder goal.
 - Real-browser and assistive-technology acceptance remain outstanding.
+
+
+- Keyboard usability refinement: after clearing a comparison, focus returns to the first available comparison control in the results list. The confirmation is announced through the Project Finder's visible live status region, rather than a status node inside the now-hidden comparison panel.
