@@ -113,3 +113,12 @@ Phase 4 remains open until the remaining smart-feature scope is reviewed and bro
 
 
 - Keyboard usability refinement: after clearing a comparison, focus returns to the first available comparison control in the results list. The confirmation is announced through the Project Finder's visible live status region, rather than a status node inside the now-hidden comparison panel.
+
+
+## Comparison refinement: remove individual projects
+
+- Each project column now has a labelled Remove control in its header, so visitors can adjust a comparison without returning to the recommendation cards or clearing the entire table.
+- Removing a project updates the table, selected-button states, and shareable URL together.
+- Keyboard focus returns to that project's Add to comparison control in the recommendation list, and the visible finder status announces the change.
+- The control uses a text label and accessible name rather than an icon-only action.
+- Browser and screen-reader acceptance remain outstanding.
