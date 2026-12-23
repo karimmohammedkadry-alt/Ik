@@ -8,6 +8,17 @@
   if (!results || !panel || !status || !tableHost) return;
 
   const selected = new Set();
+  const initialParams = new URLSearchParams(window.location.search);
+  const requestedIds = (initialParams.get("compare") || "").split(",").filter(Boolean);
+  const allowedIds = new Set(Array.from(results.querySelectorAll("[data-compare-id]")).map((button) => button.dataset.compareId));
+  requestedIds.forEach((id) => { if (allowedIds.has(id) && registry[id] && selected.size < 3) selected.add(id); });
+
+  const syncShareUrl = () => {
+    const url = new URL(window.location.href);
+    if (selected.size) url.searchParams.set("compare", Array.from(selected).join(","));
+    else url.searchParams.delete("compare");
+    history.replaceState(null, "", url);
+  };
   const fields = [
     ["Project type", "type"],
     ["Frontend", "frontend"],
@@ -88,9 +99,31 @@
     }
     renderComparison();
     syncButtons();
+    syncShareUrl();
   });
 
-  const observer = new MutationObserver(syncButtons);
+  const shareButton = document.querySelector("#project-comparison-share");
+  if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("compare", Array.from(selected).join(","));
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(url.toString());
+        status.textContent = "Share link copied. Anyone with the link can open this comparison.";
+      } catch (_) {
+        status.textContent = "Copy is unavailable in this browser. Copy this page address to share the comparison: " + url.toString();
+      }
+    });
+  }
+
+  const observer = new MutationObserver(() => {
+    const visibleIds = new Set(Array.from(results.querySelectorAll("[data-compare-id]")).map((button) => button.dataset.compareId));
+    let changed = false;
+    Array.from(selected).forEach((id) => { if (!visibleIds.has(id)) { selected.delete(id); changed = true; } });
+    if (changed) { renderComparison(); syncShareUrl(); }
+    syncButtons();
+  });
   observer.observe(results, { childList: true, subtree: true });
   renderComparison();
 })();
