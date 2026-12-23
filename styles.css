@@ -728,3 +728,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 :root[data-theme="dark"] .project-brief-output textarea{background:#10151d;color:#f3f5f8;border-color:var(--line)}
 @media(max-width:520px){.project-brief-form button{width:100%;justify-content:space-between}.brief-actions{display:grid;grid-template-columns:1fr}.brief-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.project-brief-form *{scroll-behavior:auto}}
+
+
+/* Project Finder reset control */
+.finder-form-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.finder-form-actions .finder-helper{margin:8px 0 0;flex:1 1 220px}.finder-reset{min-height:40px;padding:0 13px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 10px var(--display);cursor:pointer}.finder-reset:hover{border-color:var(--blue);color:var(--blue)}.finder-reset:focus-visible{outline:3px solid var(--blue);outline-offset:3px}@media(max-width:520px){.finder-form-actions{align-items:flex-start;flex-direction:column}.finder-reset{width:100%}}
