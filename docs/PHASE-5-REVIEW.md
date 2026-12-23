@@ -66,3 +66,5 @@ Additional source-security checks:
 - Checked all homepage local script references: every referenced script file exists on the repository's `main` branch.
 - Checked all case-study links found in the homepage and case-study template against the project registry: no unknown project IDs. All seven gallery registry keys also match known projects.
 - These checks inspect repository source and GitHub file availability; they do not verify that third-party image hosts or live demo sites currently respond.
+
+A further focused integrity pass passed **8/8** checks: ten unique project IDs, valid case-study references, valid gallery keys, a sandboxed and titled project iframe, lazy-loaded homepage images with alt text, unique IDs and valid hash links across all three pages, reduced-motion coverage and A4 print rules, and the gallery stale-event guard.
