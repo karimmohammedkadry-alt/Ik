@@ -658,3 +658,29 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 :root[data-theme="dark"] .skill-project-tag{border-color:var(--line);color:var(--ink)}
 :root[data-theme="dark"] .skill-project-tag:hover,:root[data-theme="dark"] .skill-project-tag:focus-visible{color:#fff}
 @media(prefers-reduced-motion:reduce){.skill-project-tag{transition:none}}
+
+/* Phase 4 — evidence-led project finder */
+.project-finder{padding:clamp(70px,9vw,115px) 0;border-top:1px solid var(--line)}
+.finder-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,6vw,76px);align-items:start}
+.finder-intro h2{font:700 clamp(42px,5.5vw,70px)/1.02 var(--display);letter-spacing:-.07em;margin:14px 0}
+.finder-intro>p:last-child{max-width:440px;color:var(--grey);font-size:14px;line-height:1.85}
+.project-finder-form{padding:clamp(22px,4vw,34px);border:1px solid var(--line);background:var(--soft)}
+.project-finder-form label{display:block;font:700 11px var(--display);letter-spacing:.04em;margin-bottom:12px}
+.project-finder-form select{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:500 13px var(--body)}
+.project-finder-form select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.finder-helper{margin:12px 0 0;color:var(--grey);font-size:11px;line-height:1.7}
+.finder-status{min-height:22px;margin:18px 0 10px;color:var(--grey);font-size:11px}
+.finder-results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.finder-match-heading,.finder-evidence-note{grid-column:1/-1}
+.finder-match-heading{font:700 10px var(--display);letter-spacing:.14em;color:var(--blue);margin:4px 0}
+.finder-result{min-width:0;padding:17px;border:1px solid var(--line);background:var(--white)}
+.finder-result h4{font:700 17px var(--display);margin:0 0 8px}
+.finder-result p{font-size:11px;line-height:1.7;color:var(--grey);margin:0 0 14px}
+.finder-result a{display:inline-flex;min-height:44px;align-items:center;color:var(--blue);font-size:11px;font-weight:700}
+.finder-result a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.finder-evidence-note{padding:12px 14px;border-left:3px solid var(--blue);background:var(--soft);color:var(--grey);font-size:11px;line-height:1.75;margin:4px 0 0}
+:root[data-theme="dark"] .project-finder-form,:root[data-theme="dark"] .finder-result{background:#171d27}
+:root[data-theme="dark"] .project-finder-form select{background:#0f1218;color:#f3f5f8;border-color:var(--line)}
+@media(max-width:760px){.finder-layout{grid-template-columns:1fr;gap:26px}}
+@media(max-width:520px){.finder-results{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.finder-result a{transition:none}}
