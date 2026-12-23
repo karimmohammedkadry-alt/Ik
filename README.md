@@ -88,7 +88,7 @@ No package installation or build step is required.
 
 A local HTTP server is recommended for consistent browser behavior.
 
-The current implementation and outstanding Phase 3 acceptance checks are tracked in [`docs/PHASE-3-REVIEW.md`](docs/PHASE-3-REVIEW.md). Phase 4 smart-feature work is tracked in [`docs/PHASE-4-REVIEW.md`](docs/PHASE-4-REVIEW.md).
+The current implementation and outstanding Phase 3 acceptance checks are tracked in [`docs/PHASE-3-REVIEW.md`](docs/PHASE-3-REVIEW.md). Phase 4 smart-feature work is tracked in [`docs/PHASE-4-REVIEW.md`](docs/PHASE-4-REVIEW.md). Phase 5 optimization and final-quality work is tracked in [`docs/PHASE-5-REVIEW.md`](docs/PHASE-5-REVIEW.md).
 
 ## Accuracy and known limitations
 
