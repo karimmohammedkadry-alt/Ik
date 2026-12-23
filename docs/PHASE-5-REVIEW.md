@@ -133,3 +133,9 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - The expanded project-preview dialog now restores keyboard focus to its invoking Expand control when it closes, including the native Escape close path.
 - The close event checks that the invoking control remains enabled before focusing it.
 - Browser-level keyboard verification is still required; this source change does not establish real-browser acceptance.
+
+## Reveal-layer performance correction
+
+- Removed `will-change: opacity, transform` from the blanket `.has-js .reveal` rule. Reveal elements still use their opacity/transform transitions, but are no longer all explicitly promoted for compositing up front.
+- Kept `will-change` only for the small scroll-progress indicator and the reduced-motion reset. This reduces unnecessary layer-promotion pressure on pages with many reveal elements.
+- CSS consolidation remains deferred until visual regression can be checked in a real browser; the accumulated media-query and selector structure should not be rewritten blindly.
