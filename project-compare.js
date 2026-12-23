@@ -102,6 +102,17 @@
     syncShareUrl();
   });
 
+  const clearButton = document.querySelector("#project-comparison-clear");
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      selected.clear();
+      renderComparison();
+      syncButtons();
+      syncShareUrl();
+      status.textContent = "Comparison cleared. Choose projects above to start a new comparison.";
+    });
+  }
+
   const shareButton = document.querySelector("#project-comparison-share");
   if (shareButton) {
     shareButton.addEventListener("click", async () => {
