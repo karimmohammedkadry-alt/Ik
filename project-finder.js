@@ -1,0 +1,82 @@
+/* Phase 4 — evidence-led project finder. Matching is local and rule-based; no visitor data leaves the browser. */
+(() => {
+  const form = document.querySelector("#project-finder-form");
+  const select = document.querySelector("#project-finder-goal");
+  const results = document.querySelector("#project-finder-results");
+  const status = document.querySelector("#project-finder-status");
+  const registry = window.PORTFOLIO_PROJECTS || {};
+  if (!form || !select || !results || !status) return;
+
+  const recommendations = {
+    commerce: {
+      title: "E-commerce & shopping",
+      ids: ["flora-fashion", "shopflow", "lumora", "water", "velora"],
+      reason: "These projects document storefront, catalogue, cart, or commerce-management work. Their production capabilities differ, so check each case study."
+    },
+    webapp: {
+      title: "Web apps & dashboards",
+      ids: ["codex-app-store", "shopflow", "lumora", "velora"],
+      reason: "These repositories document application, account, administration, or workspace foundations. Some workflows are demos or need production configuration."
+    },
+    business: {
+      title: "Business & brand websites",
+      ids: ["arkan-real-estate", "doco", "flora-fashion", "roua", "athar"],
+      reason: "These examples focus on presenting a brand, service, product, or business. Athar's technical implementation is not yet verified."
+    },
+    visual: {
+      title: "Visual & interactive experiences",
+      ids: ["roua", "arkan-real-estate", "athar"],
+      reason: "These projects are presented as visual web experiences. Library dependencies do not prove every animation or 3D feature is active in the live site."
+    },
+    rtl: {
+      title: "Arabic & RTL interfaces",
+      ids: ["shopflow"],
+      reason: "ShopFlow's repository documentation explicitly identifies an Arabic right-to-left interface."
+    }
+  };
+
+  const render = (goal) => {
+    const group = recommendations[goal];
+    if (!group) {
+      results.replaceChildren();
+      status.textContent = "Choose a goal to see relevant projects.";
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const heading = document.createElement("p");
+    heading.className = "finder-match-heading";
+    heading.textContent = group.title;
+    fragment.append(heading);
+
+    group.ids.forEach((id) => {
+      const project = registry[id];
+      if (!project) return;
+      const card = document.createElement("article");
+      card.className = "finder-result";
+      const title = document.createElement("h4");
+      title.textContent = project.name;
+      const summary = document.createElement("p");
+      summary.textContent = project.summary || "Open the case study for verified project details.";
+      const link = document.createElement("a");
+      link.href = "project.html?id=" + encodeURIComponent(id);
+      link.textContent = "Read case study ↗";
+      link.setAttribute("aria-label", "Read the " + project.name + " case study");
+      card.append(title, summary, link);
+      fragment.append(card);
+    });
+
+    const note = document.createElement("p");
+    note.className = "finder-evidence-note";
+    note.textContent = group.reason;
+    fragment.append(note);
+    results.replaceChildren(fragment);
+    status.textContent = group.ids.length + " relevant projects found. Results are based on documented project information.";
+  };
+
+  select.addEventListener("change", () => render(select.value));
+  form.addEventListener("reset", () => {
+    window.requestAnimationFrame(() => render(""));
+  });
+  render(select.value);
+})();
