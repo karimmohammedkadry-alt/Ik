@@ -684,3 +684,23 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-s
 @media(max-width:760px){.finder-layout{grid-template-columns:1fr;gap:26px}}
 @media(max-width:520px){.finder-results{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.finder-result a{transition:none}}
+
+/* Phase 4 — evidence-led project comparison */
+.finder-compare-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:0 13px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 10px var(--display);cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.finder-compare-toggle:hover,.finder-compare-toggle[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.finder-compare-toggle:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.finder-compare-toggle:disabled{opacity:.45;cursor:not-allowed}
+.project-comparison{margin-top:22px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);background:var(--soft)}
+.project-comparison[hidden]{display:none}
+.comparison-heading h3{margin:0 0 6px;font:700 clamp(20px,3vw,28px)/1.1 var(--display)}
+.comparison-heading p{margin:0 0 16px;color:var(--grey);font-size:12px;line-height:1.6}
+.comparison-table-wrap{max-width:100%;overflow-x:auto}
+.finder-comparison-grid{width:100%;min-width:520px;border-collapse:collapse;text-align:left;background:var(--white);font-size:12px}
+.finder-comparison-grid th,.finder-comparison-grid td{padding:13px 14px;border:1px solid var(--line);vertical-align:top;line-height:1.65;min-width:130px}
+.finder-comparison-grid thead th{font:700 12px var(--display);background:var(--soft)}
+.finder-comparison-grid tbody th{font:700 10px var(--display);color:var(--blue);letter-spacing:.04em}
+.finder-comparison-grid td{color:var(--grey);overflow-wrap:anywhere}
+:root[data-theme="dark"] .project-comparison{background:#171d27}
+:root[data-theme="dark"] .finder-comparison-grid{background:#10151d}
+:root[data-theme="dark"] .finder-comparison-grid thead th{background:#202836}
+@media(prefers-reduced-motion:reduce){.finder-compare-toggle{transition:none}}
