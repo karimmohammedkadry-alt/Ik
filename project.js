@@ -48,7 +48,8 @@ const markImageUnavailable=()=>{image.hidden=true;imageFrame.classList.add("imag
 const expandButton=document.querySelector("#preview-expand");
 const previewDialog=document.querySelector("#preview-dialog");
 const dialogImage=document.querySelector("#preview-dialog-image");
-const closePreview=()=>{if(previewDialog.open)previewDialog.close();expandButton.focus();};
+const closePreview=()=>{if(previewDialog.open)previewDialog.close();};
+previewDialog.addEventListener("close",()=>{if(!expandButton.disabled)expandButton.focus({preventScroll:true});});
 let coverImageRequest=0;
 const markImageAvailable=(src)=>{
  image.hidden=false;
