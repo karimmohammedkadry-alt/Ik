@@ -115,3 +115,9 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Project-card images now keep their normal visible state when JavaScript is unavailable. The opacity-based image-loading treatment is scoped under `.has-js`, which is added by the enhancement script.
 - Removed the blanket `will-change: opacity, transform` from every `.reveal` element. The browser can manage compositing normally instead of promoting a potentially large set of off-screen elements pre-emptively.
 - These are source-level improvements; verify image loading, reveal transitions, and scrolling on real browsers and devices before phase acceptance.
+
+## Live motion-preference handling
+
+- The hero pointer-depth interaction now listens for changes to both fine-pointer capability and the reduced-motion preference, including a legacy media-query listener fallback.
+- If reduced motion is enabled or fine-pointer capability is lost while the page is open, pending animation work is cancelled and the inline tilt properties are removed. Pointer movement also guards against zero-size layout bounds.
+- This improves runtime preference responsiveness at source level; verify the behavior by changing OS/browser motion preferences in a real browser before acceptance.
