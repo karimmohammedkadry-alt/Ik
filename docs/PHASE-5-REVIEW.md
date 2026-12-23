@@ -77,3 +77,13 @@ The user requested complete standalone HTML files, with JavaScript handling beha
 - Finder result cards, comparison table structures, quick-view dialog and controls, skill explorer links, filter empty state, unavailable-image fallback, case-study gallery thumbnails, technology tags, and feature list items are authored in HTML.
 - The corresponding JavaScript modules clone these templates and populate text, attributes, URLs, and event handlers. No HTML strings are injected.
 - Static source review found no `createElement`, `innerHTML`, `insertAdjacentHTML`, or `outerHTML` markup construction in the reviewed JavaScript modules after the migration. (The check is to be repeated across the full script inventory before acceptance.)
+
+
+## HTML-first refactor verification
+
+- Parsed all **15/15** repository JavaScript files with a JavaScript syntax compiler check; all passed.
+- Scanned the same **15/15** JavaScript files: no `createElement()`, `insertAdjacentHTML`, `innerHTML =`, or `outerHTML =` markup-construction patterns remain. Dynamic structures are cloned from HTML `<template>` elements.
+- Verified **21 script references** across the three HTML pages; all **15 unique local JavaScript files** exist on `main`.
+- Verified **6/6** HTML structure assertions: complete homepage and case-study shells, static quick-view dialog, finder/comparison templates, case-study gallery/tag/feature templates, and static title decoration.
+- Verified unique IDs and in-page hash links on `index.html`, `project.html`, and `cv.html`: no duplicates or unresolved hash targets.
+- The public GitHub Pages URL could not be fetched by the available web preview, so publication and live rendering are unverified. No browser automation, GUI session, or device testing was available. No Vercel build or deployment was started.
